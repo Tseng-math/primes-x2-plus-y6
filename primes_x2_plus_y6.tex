@@ -2,10 +2,11 @@
 \usepackage[a4paper,textwidth=154mm,textheight=238mm,centering,headheight=15pt,headsep=9mm]{geometry}
 \usepackage{amsmath,amsfonts,amssymb,amsthm}
 \usepackage[hypertexnames=false,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
-\hypersetup{pdftitle={Primes of the form x squared plus y to the sixth power},
+\hypersetup{pdftitle={Primes of the form a x squared plus b y to the sixth power and elliptic curves of prime conductor},
   pdfauthor={Tseng},pdfsubject={Analytic number theory},
-  pdfkeywords={prime values of polynomials, Gaussian integers, sieve methods, automorphic forms}}
+  pdfkeywords={prime values of polynomials, imaginary quadratic orders, sieve methods, elliptic curves, prime conductor}}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\E}{\mathbb E}
@@ -21,6 +22,9 @@
 \newcommand{\ee}{e}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\op}{\mathrm{op}}
+\DeclareFontFamily{OT1}{ideal}{}
+\DeclareFontShape{OT1}{ideal}{bx}{n}{<->cmbx10}{}
+\DeclareMathAlphabet{\ideal}{OT1}{ideal}{bx}{n}
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
@@ -33,7 +37,7 @@
 \makeatletter
 \def\ps@paper{%
   \def\@oddhead{\normalsize\itshape\rightmark\hfil\normalfont\normalsize\thepage}%
-  \def\@evenhead{\normalsize\thepage\hfil\itshape Tseng\enspace\(\cdot\)\enspace Primes of the form \(x^2+y^6\)}%
+  \def\@evenhead{\normalsize\thepage\hfil\itshape Tseng\enspace\(\cdot\)\enspace Primes of the form \(ax^2+by^6\)}%
   \let\@oddfoot\@empty\let\@evenfoot\@empty
   \def\sectionmark##1{\markboth{}{\S\thesection\quad ##1}}%
   \let\subsectionmark\@gobble}
@@ -43,70 +47,67 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-  {\Huge\bfseries Primes of the form \(x^2+y^6\)\par}
-  \vspace{1.1em}
+  {\Huge\bfseries Primes of the form \(ax^2+by^6\)\\[.15em]
+  \LARGE and elliptic curves of prime conductor\par}
+  \vspace{1em}
   {\large Tseng\par}
 \end{center}
 \begin{abstract}\normalsize
-For all sufficiently large \(X\), at least a constant multiple of
-\(X^{2/3}(\log X)^{-1651}\) distinct primes in \([X/4,X)\) are
-of the form \(x^2+y^6\) with \(x,y\) positive integers. For each
-\(X\) we restrict \(y\) to a set whose elements have divisors on
-prescribed scales. A comparison sieve then leads to products of
-Gaussian primes on pairs of columns with determinant \(y^3\).
-Factoring divisors out of \(y\) gives smaller determinants. After
-deleting a small set of edges, we approximate their normalized
-incidence matrices in operator norm by matrices of polylogarithmic
-rank. By separating successive edges in local trees of lattices
-and estimating spherical matrix coefficients, we reduce the
-discrepancy to character sums on lines. In the twisted variance
-estimate we move a Gaussian divisor between the columns. The proof
-includes an integer verification of the sieve bounds.
+Fix coprime positive integers \(a,b\). We prove that the number
+of distinct primes of the form \(ax^2+by^6\) in \([X/4,X)\) is
+\(\gg_{a,b} X^{2/3}(\log X)^{-1651}\). We choose \(y\) with divisors
+on prescribed scales. Factoring in ideal classes reduces the sieve
+comparison to sums over pairs of columns with cube determinant.
+A rank bound and a spectral estimate on trees of lattices lead to
+character sums on lines. For the twisted variance we move an ideal
+factor between the columns. We obtain the same lower bound for
+the number of prime conductors of elliptic curves over \(\Q\)
+for each root number and each class \(11,19\bmod24\).
 \end{abstract}
 
-\smallskip
 {\small\noindent\textit{2020 Mathematics Subject Classification.}
-Primary 11N32, 11N36. Secondary 11L40, 11R11, 11F70.\par}
+Primary 11N32, 11G05. Secondary 11N36, 11R11, 11F70.\par}
 \section{Introduction}
 
-A prime of the form \(x^2+y^6\) is the norm of a Gaussian prime
-with a cube as one coordinate. Below \(X\) there are only
-\(O(X^{2/3})\) candidate pairs. We obtain a lower bound of this
-order up to a power of the logarithm.
+For fixed positive integers \(a,b\) there are only \(O_{a,b}(X^{2/3})\)
+pairs of positive integers with \(ax^2+by^6<X\). We obtain this
+order of magnitude up to a power of the logarithm for distinct
+prime values whenever the coefficients are coprime.
 
 \begin{theorem}\label{main}
-For all sufficiently large real $X$,
+Let \(a,b\) be coprime positive integers and put \(P=\operatorname{rad}(2ab)\).
+Fix any residue \(r_0\bmod P\) with \((ar_0^2+b,P)=1\).
+For all sufficiently large \(X\), the number of distinct primes
+\(p\in[X/4,X)\) admitting a representation
 \[
- \#\bigl\{p\ \text{prime}: X/4\le p<X,\quad
-               p=x^2+y^6\ \text{for some }x,y\in\mathbb Z_{>0}\bigr\}
-             \gg \frac{X^{2/3}}{(\log X)^{1651}} .
+ p=ax^2+by^6,\qquad x,y\in\Z_{>0},\qquad
+ x\equiv r_0,\quad y\equiv1\pmod P
 \]
-In particular there are infinitely many such primes.
+is \(\gg_{a,b} X^{2/3}(\log X)^{-1651}\).
 \end{theorem}
 
-The threshold is ineffective. Of the \(1651\) powers of the logarithm,
-\(1650\) suffice for the restriction on \(y\) and one accounts
-for the density of primes. We do not seek to optimize this exponent.
+Such a residue always exists, so in particular each of these
+polynomials represents infinitely many primes. The threshold
+is ineffective. Constructing a set of \(y\) with divisors of
+suitable sizes accounts for at most \(1650\) logarithmic powers
+and prime density for one more. Taking \(a=27\), \(b=64d^3\)
+with \(d=5,13\), we use the congruences to prescribe the splitting
+at the unique bad prime of an elliptic curve.
 
-\paragraph{Earlier work.}
-Fouvry and Iwaniec \cite{FoI} proved infinitude for Gaussian primes
-with a prime coordinate. Friedlander and Iwaniec \cite{FI98} obtained
-a weighted asymptotic formula for \(x^2+y^4\). For \(x^2+y^6\)
-their illusory sieve and ternary divisor estimate \cite{Ill,Div}
-give infinitude under a hypothesis on the existence of infinitely
-many real primitive characters with exceptionally small \(L(1,\chi)\).
-Theorem~\ref{main} is unconditional. Merikoski \cite[Theorem~1.1]{Mer}
-proved infinitude for any set of allowed coordinates containing
-\(\gg T^{1-\delta}\) elements up to every sufficiently large \(T\),
-with a suitable absolute \(\delta>0\). The cubes have only
-order \(T^{1/3}\) elements up to \(T\).
-
-We use the spacing argument of \cite{FoI,FI98} for divisor sums
-and adapt the sieve of \cite{Tseng} for products of primes. The
-main difficulty is to prove the resulting comparisons on the sparse
-set of cube coordinates. We do this by combining a rank estimate
-for determinants with a descent to character sums and a variance
-estimate for Gaussian convolutions.
+\begin{theorem}\label{thm:ell}
+Fix a sign \(\varepsilon\in\{-1,1\}\) and a class
+\(c\in\{11,19\}\). For all sufficiently large \(X\), at least
+a constant multiple of \(X^{2/3}(\log X)^{-1651}\) distinct primes
+\(p\in[X/4,X)\) with \(p\equiv c\bmod24\) occur as conductors
+of elliptic curves \(E/\Q\) with
+\[
+        \Delta_{\min}(E)=-p,\qquad N_E=p,\qquad w(E)=\varepsilon .
+\]
+Here \(N_E\) is the conductor, \(\Delta_{\min}\) the minimal
+discriminant and \(w(E)\) the global root number. The curves can be taken
+with trivial rational torsion. Those at distinct primes are
+nonisogenous over \(\overline{\Q}\).
+\end{theorem}
 
 \clearpage
 \tableofcontents
@@ -121,14 +122,50 @@ cubic index, using Theorems~\ref{thm:incidence-rank} and
 estimate to sums with scalar characters. For principal characters
 the argument ends with Proposition~\ref{prop-principal-endpoint}.
 For nonprincipal characters we estimate the model directly and
-use Theorem~\ref{thm:gaussian-decomposition} to split the long
-prime product into terms treated by Theorems~\ref{thm:free-gaussian}
+use Theorem~\ref{thm:ideal-decomposition} to split the long
+prime product into terms treated by Theorems~\ref{thm:free-ideal}
 and \ref{thm:twisted-variance}. Section~\ref{join} gives a common
 choice of parameters.
 
 \vfill
 \noindent\textbf{AI Disclosure:} The author selected the research topic; artificial intelligence completed all mathematical derivations, proofs, and writing.
 \clearpage
+
+\subsection{Earlier work}
+Fouvry and Iwaniec \cite{FoI} counted Gaussian primes with a prime
+coordinate. Friedlander and Iwaniec \cite{FI98} obtained a weighted
+asymptotic formula for \(x^2+y^4\), where one coordinate is a square.
+For a primitive positive definite binary quadratic form \(F\), Lam,
+Schindler and Xiao \cite[Corollary~1.2]{LSX} proved that \(y\) and
+\(F(x,y)\) are simultaneously prime infinitely often if there is
+no local obstruction. Xiao \cite[Theorem~1.1]{Xiao} obtained an
+asymptotic formula for representations of primes by \(F(x,y^2)\)
+under a parity condition, covering in particular \(ax^2+by^4\)
+for coprime positive \(a,b\). Both papers express the restricted
+coordinate of a product as a bilinear form. The former uses Dirichlet
+composition \cite[Proposition~2.2]{LSX} and the latter uses ideal
+numbers \cite[\S4]{Xiao}.
+
+For \(x^2+y^6\), Friedlander and Iwaniec's illusory sieve
+\cite{Ill} and ternary divisor estimate \cite{Div} give infinitude
+assuming that infinitely many primitive real characters \(\chi\)
+have exceptionally small \(L(1,\chi)\) relative to their conductors.
+In a different direction, Merikoski \cite[Theorem~1.1]{Mer} proved that
+infinitely many Gaussian primes have a coordinate in \(B\) whenever
+\(|B\cap[1,T]|\gg T^{1-\delta}\) for all sufficiently large \(T\),
+for a suitable absolute \(\delta>0\). There are only
+\(\lfloor T^{1/3}\rfloor\) positive cubes up to \(T\). Theorem~\ref{main}
+uses their multiplicative structure to treat this restriction
+unconditionally.
+
+To handle cubes we need estimates for products of prime ideals
+subject to a condition on a generator. After multiplication by
+a fixed ideal to make the product principal, we require the
+coefficient of \(\sqrt{-ab}\) in the generator to be a cube. We combine a choice
+of cube coordinates with a rank bound, a reduction to characters
+on lines and a variance estimate for convolutions in ideal lattices.
+Section~\ref{sec:ell} applies the resulting prime theorem to elliptic
+curves and gives consequences for modular forms and cubic fields.
 
 \subsection{Relation to earlier comparison sieves}
 
@@ -149,7 +186,7 @@ factorization contribute separately to the loss.
 Two changes are essential. First, the sieve reference in
 \cite[\S4]{Tseng} is constant on integers prime to a fixed radix.
 Here the divisor
-density is \(2/p\) at primes \(p\equiv1\bmod4\) and zero at all
+density is \(2/p\) at split primes outside \(P\) and zero at all
 others. Moreover, at divisor level \(X^T\) the sieve theorem there
 requires a mass exponent greater than \(1-T/2\). Our mass exponent
 is \(2/3\) and \(T<2/3\). We construct a multiplicative reference
@@ -161,20 +198,21 @@ afresh.
 
 \subsection{The sieve and the determinant condition}
 Write \(L=\log X,\ V=X^{1/2},\ Y=X^{1/6}\). We count representations
-with weight \(W(x/V)\), where \(W\ge0\) is smooth, compactly supported
-in \((1/2,3/4)\), and has integral one. We take \(x\) even and
-coprime to \(y\), with \(y\) in a set \(\mathcal Y\subset(.55Y,.65Y)\). We call
-the possible values of \(y\) the labels. One set works for every
-comparison made by the sieve at the given \(X\).
+in the stated classes, with \((x,y)=1\) and weight \(W(x/V)\)
+for a fixed nonnegative smooth function of integral one supported in
+\((.52/\sqrt a,.70/\sqrt a)\). The possible \(y\), called labels,
+form a set \(\mathcal Y\subset(.55b^{-1/6}Y,.65b^{-1/6}Y)\). One set works
+for every comparison at a given \(X\).
 
-Let \(f\) count these weighted representations and let \(f_0\) be a nonnegative
-reference weight on integers with the same local divisor densities.
-Its prime mass is asymptotic to
+Let \(f\) count these weighted representations and let \(f_0\)
+be a nonnegative reference weight on integers with the same local
+divisor densities \(g(p)\). Its prime mass is asymptotic to
 \[
- M_0=\frac{S V|\mathcal Y|}{2L},\qquad
- S=\pi\prod_{p\equiv1\bmod4}\left(1-\frac{2}{p(p-1)}\right).
+ M_0=\frac{S V|\mathcal Y|}{PL},\qquad
+ S=\prod_p\frac{1-g(p)}{1-1/p}.
 \]
-We obtain divisor estimates up to \(X^\theta\) for every fixed \(\theta<2/3\). The expansion
+We obtain estimates for squarefree divisors up to \(X^T\)
+for every fixed \(0<T<2/3\). The expansion
 by least prime factors in Sections~\ref{sec:sieve} and
 \ref{sec:bands} leaves finitely many comparisons of \(f\) and
 \(f_0\) on products of primes. In units of \(M_0\), the limiting losses
@@ -185,18 +223,29 @@ integer calculation for the first two bounds.
 
 Each comparison singles out a group of at least two primes whose
 product has scale \(N\) between \(X^{.51}\) and \(X^{.58}\). The
-complementary product has scale \(M=X/N\). In a Gaussian factorization
-\(x+i y^3=zw\) with these norm scales, the two real columns satisfy
+complementary product has scale \(M=X/N\). Put \(\theta=\sqrt{-ab}\).
+The ideal \(a\Z+\theta\Z\) in \(\Z[\theta]\) is invertible.
+Dividing the principal ideal of \(ax+\theta y^3\) by this ideal
+gives an integral ideal of norm \(ax^2+by^6\). We split this
+ideal according to the two prime groups. We multiply the first
+group by an ideal \(\ideal{a}\) making it principal, and the second
+by \((a\Z+\theta\Z)\ideal{a}^{-1}\). This gives
+\(ax+\theta y^3=zw\) with \(z,w\) in fixed ideal lattices and
+normalized norms of scales \(N,M\).
+
+The coefficient of \(\theta\) in \(zw\) takes the form
 \[
- [\bar z,w]=\Im(zw)=y^3,\qquad [u,v]=u_1v_2-u_2v_1.
+ [z,\mathsf D w]=y^3,\qquad [u,v]=u_1v_2-u_2v_1,\qquad
+ |\det\mathsf D|=a
 \]
-We absorb the reflection into the left column when using vector
-coordinates. Let \(F\) be the weight counting the long Gaussian
-products and \(F_0\) a radial density with local divisibility
-corrections. These are weights on columns. The crucial replacement
-is \(F\mapsto F_0\) under the determinant constraint. After replacement
-one sums on a line at fixed \(w\). The spacing in \(x\) is then of
-order \(M=o(V)\), and the main term agrees with that for \(f_0\).
+in integral coordinates. The shorter column absorbs this fixed
+index without losing primitivity (Lemma~\ref{lem:pairing}).
+The crucial step is to replace the long product weight \(F\) by
+a radial density \(F_0\) with local corrections, under this
+determinant constraint. One can then sum on a line at fixed \(w\).
+The spacing in \(x\) is of order \(M=o(V)\). On summing over the
+ideal classes, the class number formula identifies the main term
+with that for \(f_0\). This also treats nonmaximal orders.
 
 \subsection{Three estimates for the discrepancy}
 
@@ -210,7 +259,7 @@ orthogonal projections in Sections~\ref{sec:rank}
 and \ref{sec:labels}. After deleting a negligible number of edges on the scale of the sieve,
 the normalized incidence matrix is a sum of a matrix of
 polylogarithmic rank and one of small operator norm. For fixed
-\(h\) its left singular vectors are common to all \(B\). Thus
+\(h\) we can choose the left singular vectors independently of \(B\). Thus
 we must test \(E(Bu)\) against a function of \(u\) that can be
 arbitrary but is independent of \(B\).
 
@@ -220,7 +269,7 @@ respectively.
 \begin{itemize}
 \item The cubic test \(\mathcal C\) controls the preceding sums
 over bases of determinant \(h^3\). Together with the rank theorem
-it gives Gaussian replacement in Section~\ref{sec:model}.
+it gives the replacement of the long product in Section~\ref{sec:model}.
 \item The scalar test \(\mathcal S\) involves bases of determinant
 \(h\). At each prime dividing \(h\), a line modulo the cube of that
 prime describes a path of length three in a tree of lattices.
@@ -257,7 +306,7 @@ Nonprincipal& Other terms of \(F\)&
    \(\mathcal T\) by transfer (Sections~\ref{sec:lattices}--\ref{sec:transfer})
 \end{tabular}
 \end{center}
-In the last row we isolate a Gaussian factor of squarefree norm
+In the last row we isolate a factor of squarefree ideal norm
 of scale \(D\le N^{1/3-\delta}\) for some fixed \(\delta>0\).
 Moving it to the other column and averaging over auxiliary
 changes of basis gives a function of the determinant. We project
@@ -266,7 +315,7 @@ For the orthogonal complement (Section~\ref{sec:complement}) we count slopes and
 moments of character sums. On the projection, small conductors
 are controlled by averaging the original nonprincipal characters.
 For large conductors we exploit a weight common to all pairs of
-Gaussian factors and bound correlations by Poisson summation.
+ideal factors and bound correlations by Poisson summation.
 Section~\ref{join} gives the order of the parameter choices.
 
 \paragraph{Notation.}
@@ -275,18 +324,20 @@ factor is bounded by a fixed power of \(L\). Constants may depend
 on fixed parameters. Dependence of logarithmic exponents matters
 when choosing later parameters, in particular the roughness exponent
 \(C\) in the condition \(p\mid y\Rightarrow p>L^C\).
-We write \(e(t)=\exp(2\pi i t)\), \(r_2(n)\) for the number of ordered signed representations of \(n\) as a sum of two squares, \(\omega(n)\) for the number of
+We write \(e(t)=\exp(2\pi i t)\), \(\omega(n)\) for the number of
 distinct prime divisors of \(n\), \(\varphi\) for Euler's totient,
 and \(\operatorname{adj}\) for the adjugate. We abbreviate the
 Chinese remainder theorem to CRT. A primitive vector has coprime
-coordinates. Gaussian norms are squared Euclidean lengths. Conjugating
-all factors in a Gaussian convolution implements reflection of its
-output. Characters are extended by zero off the units, including
+coordinates. In the auxiliary estimates letters such as \(a,b,P\)
+may be used for local variables. The two polynomial coefficients
+and their associated moduli are always fixed when they enter the
+estimates. We use bold lower-case letters for ideals when they
+occur alongside the polynomial coefficients. Characters are extended by zero off the units, including
 principal characters. Letters used for local scales are defined
-afresh in each estimate. In particular \(Q_0=V|\mathcal Y|/2\)
+afresh in each estimate. In particular \(Q_0=V|\mathcal Y|/P\)
 is the mass scale in the sieve, whereas \(Q=H^k\) occurs in powering.
 In the transfer argument \(M=N/D\) denotes the complementary
-Gaussian norm within the long product.
+ideal norm within the long product.
 
 \subsection{Lattice counts and the large sieve}\label{sec:tools}
 
@@ -347,10 +398,23 @@ average up to the corresponding power of $X$. For the second
 measure we can also compute the limiting mass of the regions of
 prime factorizations used below.
 
-Put $L=\log X$, $V=X^{1/2}$, $Y=X^{1/6}$ and $I=[X/4,X)$.
+Fix coprime positive integers $a,b$. All implied constants may
+depend on them. Write $K=\Q(\sqrt{-ab})$ and let $\chi$ be the
+primitive quadratic character of this field. Put
+\[
+ P=\operatorname{rad}(2ab),\qquad
+ L=\log X,\quad V=X^{1/2},\quad Y=X^{1/6},\quad I=[X/4,X).
+\]
+Fix any residue $r_0\bmod P$ with $(ar_0^2+b,P)=1$.
+For example, take $1$ at primes dividing $b$ and $0$ at the
+remaining primes dividing $P$.
 Fix a nonnegative smooth function $W$ of integral one, compactly
-supported in $(1/2,3/4)$. We use weights $0\le b_y\le1$ on integers
-$Y/2<y<3Y/4$ with
+supported in $(.52/\sqrt a,.70/\sqrt a)$. We use weights
+$0\le b_y\le1$ supported on integers
+\[
+ .55b^{-1/6}Y<y<.65b^{-1/6}Y,\qquad y\equiv1\bmod P,
+\]
+satisfying
 \[
  B_0=\sum_y b_y\gg Y L^{-A_0}, \qquad
  p\mid y,\quad b_y\ne0\quad\Longrightarrow\quad p>L^C .
@@ -363,30 +427,50 @@ specifying all required logarithmic accuracies.
 
 For positive integer variables set
 \[
- f(n)=\sum_{\substack{x^2+y^6=n\\2\mid x,\ (x,y)=1}}
-                  W(x/V)b_y,\qquad Q_0=VB_0/2.
+ f(n)=\sum_{\substack{ax^2+by^6=n\\ x\equiv r_0\bmod P,\ (x,y)=1}}
+                  W(x/V)b_y,\qquad Q_0=VB_0/P.
 \]
-Its support lies in $I$. All prime divisors on the support are
-split, meaning $p\equiv1\pmod4$. Indeed $y$ is odd for large
-$X$, and at every prime divisor of $n$ the unit $x/y^3$ squares
-to $-1$. For squarefree $d$ let $g$ be multiplicative with
-$g(p)=2/p$ at split primes and zero otherwise. Use increasing
-prime order in
+Its support lies in $I$ since $.52^2>1/4$ and $.70^2+.65^6<1$.
+Call a prime \emph{split} in the sieve if $p\nmid P$ and $\chi(p)=1$.
+All prime divisors on the support are split. Indeed the congruences
+exclude primes dividing $P$, and any remaining prime divisor
+must be coprime to $xy$. Then $ax/y^3$ squares to $-ab$ modulo $p$.
+For squarefree $d$ let $g$ be multiplicative with $g(p)=2/p$ at
+split primes and zero otherwise. Use increasing prime order in
 \[
  S=\prod_p\frac{1-g(p)}{1-1/p},\qquad
  M_0=\frac{SQ_0}{L}.
 \]
-By the prime number theorem modulo four and Mertens' theorem
-(see, for instance, \cite{IK}), partial summation gives $0<S<\infty$ and
+The linear terms in the logarithm of the product for $S$ are
+$-\chi(p)/p$ outside $P$, and the terms of higher order have
+absolutely summable tails. By the prime number theorem in fixed
+progressions and Mertens' theorem (see, for instance, \cite{IK}),
+partial summation gives $0<S<\infty$ and
 \[
  \mathcal V(z)=\prod_{p\le z}(1-g(p))
        =\frac{e^{-\gamma}S}{\log z}\big(1+O(1/\log z)\big),
 \]
-where $\gamma$ is Euler's constant. To check convergence, write
-$\chi_{-4}$ for the nonprincipal character modulo four. The linear
-terms in the logarithm of the product for $S$ are $-\chi_{-4}(p)/p$ at
-odd primes, and the terms of higher order have absolutely summable
-tails.
+where $\gamma$ is Euler's constant.
+
+We record the form of $S$ needed for the later comparison. Write
+$\mathcal O=\Z[\sqrt{-ab}]$, with conductor
+$f_{\mathcal O}=[\mathcal O_K:\mathcal O]$ in the maximal order,
+so $-4ab=f_{\mathcal O}^2\operatorname{disc}(K)$. Put
+$\chi_{\mathcal O}(p)=\chi(p)$ except that $\chi_{\mathcal O}(p)=0$
+at primes dividing $f_{\mathcal O}$. Then
+\[
+ \begin{aligned}
+ \delta_0&=\prod_{p\mid P}(1-1/p)(1-\chi_{\mathcal O}(p)/p)
+                   \prod_{p\nmid P}(1-p^{-2}),\\
+ C_*&=\prod_{p\ {\rm split}}\left(1-\frac{2}{p(p-1)}\right),\qquad
+ S=\frac{C_*}{L(1,\chi)\delta_0
+                  \prod_{p\mid f_{\mathcal O}}(1-\chi(p)/p)} .
+ \end{aligned}
+\]
+Indeed the factors involving $f_{\mathcal O}$ restore $\chi$ at
+the conductor primes, all of which divide $P$. After inserting the
+prime-ordered Euler product for $L(1,\chi)$, the displayed identity
+follows at each prime by substitution.
 
 \subsection{Divisor estimates}
 
@@ -397,10 +481,10 @@ $O(T(\log(2T))^{O(1)})$, by bounding the sum by $T$ times the
 harmonic sum and applying Mertens to its Euler product majorant.
 
 \begin{lemma}
-Uniformly for $Y/2<y<3Y/4$, in any fixed bounded multiple of
+Uniformly for $1\le y\ll Y$, in any fixed bounded multiple of
 $[-V,V]$, and for fixed $j\ge0$,
 \[
-        \sum_x \tau(x^2+y^6)^j\ll_j V L^{O_j(1)} .
+        \sum_x \tau(ax^2+by^6)^j\ll_j V L^{O_j(1)} .
 \]
 \end{lemma}
 \begin{proof}
@@ -414,33 +498,36 @@ block of largest divisor count,
 \[
     \tau(n)^j\ll_j\sum_{d\mid n,\ d\le X^{.1}}\tau(d)^{O_j(1)}.
 \]
-For any right side, a square congruence modulo $p^a$ has at most
-$4p^{\lfloor a/2\rfloor}$ roots. For a zero right side count multiples of
-$p^{\lceil a/2\rceil}$. Otherwise the valuation must be even,
-say $2b<a$, and after division there are at most four unit roots,
-each with $p^b$ lifts. The unit bound follows since for two unit
+For any right side, a square congruence modulo $p^e$ has at most
+$4p^{\lfloor e/2\rfloor}$ roots. For a zero right side count multiples
+of $p^{\lceil e/2\rceil}$. Otherwise the valuation must be even,
+say $2j'<e$, and after division there are at most four unit roots,
+each with $p^{j'}$ lifts. The unit bound follows since for two unit
 roots the product of their difference and sum is zero modulo
 the prime power, and no odd prime dividing the modulus divides both.
 For $p=2$ at most one of the two factors is divisible by four,
-so a unit root modulo $2^a$ agrees up to sign with a fixed one
-modulo $2^{a-1}$. For a given $d$
-count $O(V/d)$ points
-per residue class solving $x^2\equiv-y^6\bmod d$. The Chinese
-remainder theorem gives the claimed bound, since the resulting
-Euler product has local factors at most
+so a unit root modulo $2^e$ agrees up to sign with a fixed one
+modulo $2^{e-1}$.
+
+Apply this to $ax^2\equiv-by^6\bmod p^e$. Dividing out $(a,p^e)$
+when soluble, then lifting, costs at most an extra factor
+$p^{v_p(a)}$. Now count $O(V/d)$ points per solution modulo $d$.
+The Chinese remainder theorem bounds the resulting sum over
+$d\le X^{.1}$ by $O_j(V)$ times a product over primes up to
+$X^{.1}$ with factors
 \[
-  1+\sum_{a\ge1}4(a+1)^{O_j(1)}p^{-\lceil a/2\rceil}
-     =1+O_j(1/p)
+  1+4p^{v_p(a)}\sum_{e\ge1}(e+1)^{O_j(1)}p^{-\lceil e/2\rceil}
+     =1+O_{a,j}(1/p).
 \]
-up to $X^{.1}$.
+Mertens' theorem gives the result.
 \end{proof}
 
 \begin{lemma}[Type I]\label{lem:type-I}
-For any fixed $0<T<2/3$, $K\ge0$ and $J>0$ one has, for
+For any fixed $0<T<2/3$, $\kappa\ge0$ and $J>0$ one has, for
 sufficiently large fixed $C$,
 \begin{equation}
  \sum_{\substack{d\le X^T\\d\ {\rm squarefree}}}
-    \tau(d)^K\left|\sum_{n:\,d\mid n}f(n)-Q_0g(d)\right|
+    \tau(d)^\kappa\left|\sum_{n:\,d\mid n}f(n)-Q_0g(d)\right|
                         \ll Q_0L^{-J}.\label{eq:2:1}
 \end{equation}
 \end{lemma}
@@ -454,50 +541,69 @@ divisor estimate \cite[Lemma~4]{FoI} is a precursor of the
 argument in \cite{FI98}. We give the spacing
 argument for the precise moduli used here.
 Only products of split primes require treatment. There are
-$dg(d)$ roots $\nu$ of $-1$ modulo such $d$. Replace divisibility
+$dg(d)$ roots $\nu$ of $a\nu^2+b\equiv0\bmod d$. Replace divisibility
 and coprimality by the sum of the congruence tests
 $x\equiv\nu y^3\bmod d$ over these roots. This is exact for
 $(x,y)=1$. For fixed $y$ in the support, at most $O(VL^{1-C})$
 possible $x$ share a prime with $y$. For each such pair the total
 multiplicity, summed over $d$ and roots with the weights in \eqref{eq:2:1},
-is at most $\tau(x^2+y^6)^{K+2}$. By Cauchy and the preceding
-lemma the replacement costs $O(Q_0L^{-C/2+O_K(1)})$ in \eqref{eq:2:1}.
+is at most $\tau(ax^2+by^6)^{\kappa+2}$. By Cauchy and the preceding
+lemma the replacement costs $O(Q_0L^{-C/2+O_\kappa(1)})$ in \eqref{eq:2:1}.
 
 In a block $D\le d<2D$ the fractions $\nu/d$ have bounded
-occupancy in arcs of length $1/D$ modulo one. To see this, the
-ideal $(d,\nu+i)$ of $\mathbb Z[i]$ is the kernel of reduction
-$i\mapsto-\nu\bmod d$, hence has index $d$. Choose its generator
-$a+ib$ with $b>0$, $|a|\le b$. Then $a^2+b^2=d$, so $(a,b)=1$ by squarefreeness.
-Also $\nu b=a+kd$ for some integer $k$, whence
+occupancy in arcs of length $1/D$ modulo one. We prove this
+directly. The lattice $s\equiv\nu t\bmod d$ has covolume $d$.
+Every nonzero vector has length $\gg\sqrt D$, since $as^2+bt^2$
+is a positive multiple of $d$. By Section~\ref{sec:tools} it has a
+positively oriented reduced basis $(s,t),(u,v)$ with both lengths
+$\ll\sqrt D$. As $sv-tu=d$, we can interchange vectors and change
+signs preserving orientation so that $t\asymp\sqrt D$ is positive.
+Write
 \[
-             \nu/d=k/b+O(1/D),\qquad ka\equiv-1\pmod b .
+ \nu t=s+kd,\qquad \nu v=u+\ell d,\qquad \ell t-kv=1 .
 \]
-Here we canceled $a$ modulo $b$ after reducing
-$\nu b=a+kd$ modulo $b$ and substituting $d\equiv a^2\pmod b$.
-The reduced fractions $k/b$ are separated by at least $1/(2D)$
-when distinct modulo one. Each determines $a$ up to boundedly
-many possibilities, hence also $d$ and $\nu\bmod d$. This proves
-the claim. It also applies to
-$\theta_{d,\nu}=(\overline 2\nu\bmod d)/d$ by doubling.
+Thus $\nu/d=k/t+O(1/D)$, with $k/t$ reduced. Distinct such fractions
+modulo one are separated by $\gg 1/D$. Each determines $t$ and
+$k\bmod t$, hence also $v\bmod t$. There are only boundedly many
+choices for $v$. To recover the first coordinates, observe that
+\[
+ A=(as^2+bt^2)/d,\quad B=(asu+btv)/d,\quad E=(au^2+bv^2)/d
+\]
+are bounded integers by the lattice congruence and size bounds.
+They give $as=Av-Bt$ and $au=Bv-Et$. Hence there are only
+boundedly many bases and determinants. The lattice determines
+$\nu\bmod d$ by its point of second coordinate one, up to
+translation by $(d,0)$. This proves the occupancy assertion.
+It applies also to $\theta_{d,\nu}=(\overline P\nu\bmod d)/d$,
+by multiplying by $P$ on the circle. Bars denote modular inverses.
 
 Write $e(t)=\exp(2\pi i t)$ and
-$\widehat W(t)=\int W(u)e(-tu)\,du$. Poisson summation
-in $x/2$ gives the zero term $Q_0g(d)$ and the remaining terms
+$\widehat W(t)=\int W(u)e(-tu)\,du$. By the Chinese remainder theorem
+the two congruences on $x$ specify the single class
 \[
- \frac V{2d}\sum_\nu\sum_{h\ne0}\widehat W(hV/(2d))
-                       \sum_y b_y\,e(hy^3\theta_{d,\nu}).
+ x\equiv r_0 d\overline d+\nu y^3 P\overline P\bmod Pd,
 \]
+where $\overline d$ is taken modulo $P$. Poisson summation on
+this class gives, after summation over $\nu,y$, the zero term
+$Q_0g(d)$ and the remaining terms
+\[
+ \frac V{Pd}\sum_\nu\sum_{h\ne0}\widehat W(hV/(Pd))
+       \sum_y b_y\,e(h(y^3\theta_{d,\nu}+\alpha)),
+ \qquad \alpha=r_0\overline d/P .
+\]
+For $d=1$ take $\theta_{1,0}=0$. Work on each of the boundedly
+many classes of $d\bmod P$ separately, so $\alpha$ is fixed.
+
 Truncate at $H=\lfloor X^\epsilon D/V\rfloor$ with arbitrary
 power savings by rapid decay. Indeed the omitted
-frequencies have $|h|V/(2d)\gg X^\epsilon$. When $H\ge1$, partial summation
-in the two signs of $h$ costs a bounded factor times the maximum
-partial sum on each side since $\widehat W'$ is integrable.
-For either sign the estimate we need is
+frequencies have $|h|V/(Pd)\gg X^\epsilon$. When $H\ge1$, partial
+summation on each side of zero costs a bounded factor times
+the maximum partial sum since $\widehat W'$ is integrable. For either sign we claim
 \[
  \sum_{d,\nu}\max_{1\le t\le H}
- \left|\sum_{h\le t,\ h\ge1}\sum_y
-          b_y\,e(\pm hy^3\theta_{d,\nu})\right|^2
-                        \ll X^{o(1)}(D+HY^3)HB_0.
+ \left|\sum_{1\le h\le t}\sum_y
+          b_y\,e(\pm h(y^3\theta_{d,\nu}+\alpha))\right|^2
+                        \ll X^{o(1)}(D+HY^3)HB_0 .
 \]
 Indeed split each prefix into $O(\log(2H))$ binary intervals.
 Cauchy's inequality reduces to summing squared norms over all
@@ -507,13 +613,13 @@ squared norms of the coefficients summed over disjoint intervals
 are at most $X^{o(1)}HB_0$, since $b_y^2\le b_y$. Apply the ordinary
 additive large sieve (cf.\ \cite{IK}), which bounds the sampled sum of squares by
 a constant times the sum of frequency width and reciprocal spacing,
-times the squared coefficient norm. For completeness, if $P$ is a trigonometric
+times the squared coefficient norm. For completeness, if $U$ is a trigonometric
 polynomial of degree $R$, averaging on disjoint arcs of
 length $\Delta$ about the sample points $u_j$ gives
 \[
- \sum_j |P(u_j)|^2\le\Delta^{-1}\|P\|_2^2+
-       2\|P\|_2\|P'\|_2\le
-       (\Delta^{-1}+4\pi R)\|P\|_2^2
+ \sum_j |U(u_j)|^2\le\Delta^{-1}\|U\|_2^2+
+       2\|U\|_2\|U'\|_2\le
+       (\Delta^{-1}+4\pi R)\|U\|_2^2
 \]
 by the fundamental theorem of calculus and Parseval on the circle.
 With $\Delta=1/(2D)$ the arcs here have bounded overlap, changing
@@ -538,55 +644,62 @@ Up to $p\le X^{2/5}$ count the at most two $x$ classes modulo
 $p^2$ for each admissible $p,y$ by Hensel lifting, using
 $(x,y)=1$. Their total weight is $O(B_0(VX^{-v}+X^{2/5}))$.
 Larger squares divide only $O(X^{3/5})$ integers below $X$ in
-total. Use $f(n)\ll\tau(n)$ by the sum of two squares formula.
+total. Here $f(n)\ll\tau(n)$, since each representation gives
+a distinct element $ax+y^3\sqrt{-ab}$ of norm $an$ in
+$\mathcal O_K$. There are at most $\tau(an)\le\tau(a)\tau(n)$
+ideals of that norm by prime ideal factorization, and each has
+at most $|\mathcal O_K^\times|$ generators. Both contributions
+are $o(M_0)$ by the lower bound for $B_0$.
 \end{proof}
 
 \subsection{A reference with the same divisor densities}
 
-For a squarefree multiplicative model with local weights $a(p)$,
-the proportion of the mass on multiples of $p$ should be
-$a(p)/(p+a(p))$. Equating this with $g(p)$ suggests the following
-choice. Use the multiplicative function $a$ supported on squarefree
-products of split primes, with $a(p)=2p/(p-2)$ there. Put
+Use the multiplicative function $a_0$ supported on squarefree
+products of split primes, with
 \[
-        f_0(n)=\frac{SQ_0}{3X/4}\,\mathbf1_I(n)a(n).
+ a_0(p)=\frac{pg(p)}{1-g(p)},\qquad
+ f_0(n)=\frac{SQ_0}{3X/4}\,\mathbf1_I(n)a_0(n).
 \]
-The Type I bound \eqref{eq:2:1} holds for $f_0$ for every fixed $0<T<1$,
-with power saving. Indeed, writing $\chi=\chi_{-4}$, the Dirichlet
-series of $a(m)\mathbf1_{(m,d)=1}$ factors as
-$\zeta(s)L(s,\chi)H_d(s)$. At $\sigma=1/2+\epsilon<1$ the
-absolute sum of coefficients of $H_d$ weighted by $m^{-\sigma}$
-is $O_\epsilon(d^\epsilon)$. At a split prime outside $d$ the
-Euler polynomial in $t=p^{-s}$ is $(1+a(p)t)(1-t)^2$, with
-linear coefficient $O(1/p)$ and bounded higher coefficients.
-At split primes dividing $d$ use $(1-t)^2$. The factors at two
-and inert primes are respectively $1-t$ and $1-t^2$. At $d=1$
-the residue is
+Thus $a_0(p)=2p/(p-2)$ at split primes. The Type I bound
+\eqref{eq:2:1} holds for $f_0$ for every fixed $0<T<1$, with
+power saving. Indeed, the Dirichlet series of
+$a_0(m)\mathbf1_{(m,d)=1}$ factors as $\zeta(s)L(s,\chi)H_d(s)$.
+At $\sigma=1/2+\epsilon<1$ the absolute sum of coefficients of
+$H_d$ weighted by $m^{-\sigma}$ is $O_\epsilon(d^\epsilon)$.
+At a split prime outside $d$ the Euler polynomial in $t=p^{-s}$
+is $(1+a_0(p)t)(1-t)^2$, with linear coefficient $O(1/p)$ and
+bounded higher coefficients. At split primes dividing $d$ use
+$(1-t)^2$, whose absolute sum at $\sigma$ is $\le p^\epsilon$
+for sufficiently large $p$. At inert primes outside $P$ the
+factor is $1-t^2$, and at primes dividing $P$ it is
+$(1-t)(1-\chi(p)t)$. Consequently
 \[
- L(1,\chi)H_1(1)=\frac\pi4\frac12
-     \prod_{p\equiv1(4)}(1+a(p)/p)(1-1/p)^2
-     \prod_{p\equiv3(4)}(1-p^{-2})=1/S,
+ L(1,\chi)H_1(1)=\prod_p(1-1/p)(1+a_0(p)/p)=1/S
 \]
-as is seen by combining the factors of $L(1,\chi)$ in prime order.
+by combining Euler factors in prime order.
 
-By lattice point counting in a disc,
-$\sum_{m\le u}(1*\chi)(m)=\pi u/4+O(\sqrt u)$.
+By the hyperbola method,
+$\sum_{m\le u}(1*\chi)(m)=uL(1,\chi)+O(\sqrt u)$ for $u\ge1$.
+Indeed sum first over the character variable up to $\sqrt u$,
+using $\lfloor u/j\rfloor=u/j+O(1)$ and bounded partial sums of
+$\chi$ for the tail of $L(1,\chi)$. The rest costs $O(\sqrt u)$
+by those same partial sums with the other variable fixed.
 Convolution and bounding the tail by absolute convergence at
 $\sigma$ give
 \[
- \sum_{\substack{m\le u\\(m,d)=1}}a(m)
-  =\frac{u}{S}\prod_{p\mid d,\ p\equiv1(4)}(1+a(p)/p)^{-1}
+ \sum_{\substack{m\le u\\(m,d)=1}}a_0(m)
+  =\frac{u}{S}\prod_{p\mid d}(1+a_0(p)/p)^{-1}
      +O_\epsilon(d^\epsilon u^\sigma).
 \]
 This holds also with a strict upper endpoint. On multiples of a
-squarefree split $d$, factor off $a(d)$ and impose coprimality
+squarefree split $d$, factor off $a_0(d)$ and impose coprimality
 on the cofactor. The resulting local density is
-$a(p)/(p+a(p))=2/p$. Using $a(d)\le\tau(d)^2$, summing
+$a_0(p)/(p+a_0(p))=2/p$. Using $a_0(d)\le\tau(d)^3$, summing
 the errors to $X^T$ in \eqref{eq:2:1} costs
 \[
  \ll \frac{Q_0}{X}\sum_{d\le X^T}
-         \tau(d)^{K+2}d^\epsilon(X/d)^\sigma
- \ll Q_0 X^{-(1-T)/2+O_K(\epsilon)} .
+         \tau(d)^{\kappa+3}d^\epsilon(X/d)^\sigma
+ \ll Q_0 X^{-(1-T)/2+O_\kappa(\epsilon)} .
 \]
 
 \paragraph{Prime products in the reference sequence.}
@@ -603,9 +716,11 @@ $\sum_i t_i<1$, respecting identically zero tests. In particular
 the prime mass is $(1+o(1))M_0$, with the integral
 understood in dimension zero.
 
-Indeed on split primes $a(p)=2+O(X^{-v})$. The prime number
-theorem modulo four with arbitrary logarithmic savings replaces
-each weighted prime by $du/\log u$. Each section in one variable
+Indeed on split primes here $a_0(p)=2+O(X^{-v})$. Since $\chi$
+is nonprincipal quadratic, exactly half the reduced classes
+modulo its conductor have character one. The prime number
+theorem in these fixed progressions with arbitrary logarithmic
+savings therefore replaces each weighted prime by $du/\log u$. Each section in one variable
 is a bounded union of intervals after fixing the other variables.
 Its endpoints are at most $X$ divided by the product of the other
 variables on the relevant support. Thus the accumulated replacement
@@ -629,7 +744,7 @@ prime factors either form a group suitable for comparison or
 leave enough level of distribution for the linear sieve. Here
 and below a mark singles out a prime factor whose position is
 remembered in the expansion. The restriction to groups of at
-least two primes is needed for the Gaussian factorization argument
+least two primes is needed for the ideal factorization argument
 in Section~\ref{sec:decomposition}.
 
 Put $v=1/40$. A comparison specifies a fixed rank $r$ and a fixed
@@ -775,7 +890,7 @@ fixed rule for the choice of group.
 
 In \cite[\S4]{Tseng} the lower exponent can tend to zero after
 the large-scale limit. We keep $v$ fixed to obtain uniform power
-bounds for every prime scale in the Gaussian estimates. We must
+bounds for every prime scale in the ideal product estimates. We must
 therefore quantify the difference between the two sieve bounds.
 
 We use the upper and lower forms of the classical dimension-one
@@ -982,10 +1097,10 @@ absolute loss from this bound. The choice of shrinkage is
 independent of all label parameters.
 \end{proof}
 
-\section{The restricted Gaussian product comparison}\label{sec:bands}
+\section{Restrictions on the prime products}\label{sec:bands}
 \subsection{Removing narrow bands before decomposing the prime factors}
 
-The factorization argument later separates a short Gaussian
+The factorization argument later separates a short ideal
 divisor from a convolution. When a partial product has relative
 exponent close to $1/3$, $1/2$ or $2/3$, this separation can
 degenerate. We show here that one can discard all such tuples
@@ -1110,14 +1225,17 @@ scale $P_i$ in the long group,
 for large $X$. The long group always contains at least two prime
 positions. The band exclusion has been applied to the original
 tuples before any signed decomposition of the prime weights.
-The passage from smooth Gaussian products to these good
+The passage from smooth ideal products to these good
 comparisons is given in Section~\ref{sec:model}.
 
 \section{A rank bound for graphs of cube determinants}\label{sec:rank}
 
 An edge between two primitive vectors has label $y$ when their
 determinant is $y^3$. A divisor $q$ of $y$ forces both vectors to
-lie on the same projective line modulo $q^3$. We use this observation
+lie on the same projective line modulo $q^3$. In the one-sided
+Type~II estimate of OpenAI \cite[\S\S3--4]{OpenAIPD}, lines modulo
+marked primes record coordinate divisibility in signed moments for
+small determinants. Here we refine the common line condition
 successively along an ordered list of prime divisors. At the last
 step we use an additional, possibly composite, divisor whose size
 depends on the spectral threshold. Section~\ref{sec:labels}
@@ -1148,7 +1266,8 @@ the two annuli
   L^{-K}\sqrt M\le |w|\le L^K\sqrt M .
 \]
 Take a set $\mathcal Y$ of distinct positive integer labels in
-$(.55Y,.65Y)$. A pair $(z,w)$ is an edge if
+$(c_1Y,c_2Y)$ for fixed $0<c_1<c_2<1$. Constants may
+depend on these endpoints. A pair $(z,w)$ is an edge if
 $\det(z,w)=y^3$ for $y\in\mathcal Y$. Every edge has a unique
 label. The matrix has rows indexed by $z$, columns by $w$ and
 entries equal to the edge indicators divided by $Y$. Use counting
@@ -1781,7 +1900,10 @@ $X$ and each fixed roughness exponent. For a comparison at scale
 $N$, a divisor $h$ will reduce the determinant $y^3$ to
 $(y/h)^3$. We arrange both that $h^k$ has a prescribed size
 relative to $N$ and that the quotient labels still satisfy
-the rank hypotheses of Section~\ref{sec:rank}. In this section
+the rank hypotheses of Section~\ref{sec:rank}. A related choice of
+scale occurs in the Type~II estimate of OpenAI \cite[\S6.3]{OpenAIDilation}
+for $mn=2u+1$, where prime factors from successive size ranges
+supply a divisor of $u$ just below the scale of $m$. In this section
 $N$ denotes the longer squared length and $M$ the shorter.
 
 Set
@@ -1792,8 +1914,10 @@ Set
 Let $C\ge1$ be any fixed roughness exponent.
 
 \begin{theorem}[Divisors and quotient graphs]\label{thm:quotient-graphs}
-There is a family $\mathcal Y\subset(.55Y,.65Y)$
-of squarefree integers $y$ with $\tau(y)\le L^8$, all prime
+Put $c_1=.55b^{-1/6}$ and $c_2=.65b^{-1/6}$ with the coefficient
+$b$ of Theorem~\ref{main}. There is a family
+$\mathcal Y\subset(c_1Y,c_2Y)$
+of squarefree integers $y\equiv1\bmod P$ with $\tau(y)\le L^8$, all prime
 factors above $L^C$, and cardinality $\gg_C Y L^{-1650}$.
 
 For each fixed $0<v<.026$ and each real $R$ in $[X^v,X^{.026}]$,
@@ -1868,7 +1992,7 @@ largest lies below $X^u$.
 attached to each tail. Both members of every pair are required
 in $y$. Their intervals are specified below.
 \end{itemize}
-Complete $y$ by one remaining prime so $.55Y<y<.65Y$.
+Complete $y$ by one remaining prime so $c_1Y<y<c_2Y$ and $y\equiv1\bmod P$.
 The product of the early primes is $\asymp X^{.157}$, with
 absolute comparison constants. The total exponent of the two
 tails is $\le1.01(.80+.85)u/(1-.72)<.00060$. The terminal
@@ -1907,8 +2031,11 @@ uniformly by Mertens since every lower endpoint exceeds $L^C$.
 Each early prime interval contributes $\gg1/L$ by the prime
 number theorem.
 Writing $t$ for the product already prescribed, the prime
-number theorem gives $\gg Y/(t L)$ possibilities for the
-remaining prime in $(.55Y/t,.65Y/t)$, uniformly since
+number theorem in the fixed modulus $P$ gives
+$\gg_{a,b}Y/(t L)$ possibilities for the remaining prime in
+$(c_1Y/t,c_2Y/t)$ congruent to $t^{-1}\bmod P$. This class
+exists since all prescribed primes exceed $P$ for large $X$.
+The bound is uniform since
 $Y/t>X^{.008}$.
 Summing this lower bound over independent prime choices
 incurs no multiplicity, by uniqueness in the disjoint intervals.
@@ -1985,7 +2112,7 @@ assignment is determined by $h$ itself. No primes from the second
 tail, its terminal pairs or the remaining early intervals have
 been used. Thus every $s\in\mathcal S_h$ retains all of these
 factors. The $s$ are distinct squarefree integers in
-$(.55Y_*,.65Y_*)$, with at most $L^8$ divisors each. Their
+$(c_1Y_*,c_2Y_*)$, with at most $L^8$ divisors each. Their
 number need not be comparable to $Y_*$.
 
 Apply Theorem~\ref{thm:incidence-rank} with its $(N,M,Y)$ equal to
@@ -3462,11 +3589,14 @@ cancellation to a sequence on the determinant variable. It
 then uses the large sieve on a multiplicative convolution of
 that sequence.
 
-Write $[z,w]=\det(z,w)$, $L=\log X$, $\Nm z=|z|^2$, with $N$ between
-fixed positive powers of $X$.
-Call a weight on $|z|\asymp\sqrt N$ divisor bounded if
-$|A(z)|\ll L^{O(1)}\tau(\Nm z)^{O(1)}$, where $\tau$ counts
-positive integer divisors. Say it satisfies the Siegel--Walfisz
+Write $[z,w]=\det(z,w)$ and $L=\log X$, with $N$ between
+fixed positive powers of $X$. We assume that each column weight
+$A$ is supported on $|z|\asymp\sqrt N$ and satisfies
+\[
+         \sum_z |A(z)|^j\ll_j NL^{O_j(1)}
+                \qquad(j=1,2,\ldots).
+\]
+Say it satisfies the Siegel--Walfisz
 condition $\SW$ if for every
 fixed $J,B$,
 \[
@@ -3483,7 +3613,7 @@ power of $L$ in scaled coordinates preserve $\SW$. This follows by
 splitting into classes and partial summation.
 
 \begin{theorem}[Variance for untwisted determinants]\label{thm-determinant-variance}
-Let $U,V$ be any divisor bounded weights on primitive integer
+Let $U,V$ be weights satisfying these moment bounds on primitive integer
 two-vectors of lengths $\asymp\sqrt N$, with $V$ satisfying $\SW$.
 Then for every $A$,
 \[
@@ -3508,9 +3638,8 @@ so $|B_0|\ll NL^{O(1)}$ by Cauchy. For all fixed $p\ge1$,
        \sum_t |h(t)|^p\ll_p N L^{O_p(1)} .\label{eq:9:M}
 \end{equation}
 Indeed Jensen's inequality at each $t$ uses $O(N)$ pairs, and
-all fixed moments of divisor bounded weights sum to
-$O(NL^{O(1)})$, by $r_2(n)\le4\tau(n)$ and the ordinary divisor
-moment bound. By Cauchy \eqref{eq:9:M} remains true after insertion of any
+summing the $p$th powers of $|U(z)V(w)|$ over all pairs
+costs $O(N^2L^{O_p(1)})$ by hypothesis. By Cauchy \eqref{eq:9:M} remains true after insertion of any
 fixed divisor power $\tau(|t|)^K$ for $t\ne0$.
 
 The sequence $h$ satisfies $\SW$. For a fixed $z$ in the support,
@@ -3687,65 +3816,365 @@ is for a common sequence at every modulus. A weight depending
 on the line scalar modulo the determinant need not have this
 property after the first Cauchy step.
 
-\section{Gaussian replacement and its main term}\label{sec:model}
+\section{Prime ideal products and the determinant constraint}\label{sec:model}
 
-We now identify the weight to which the determinant tests are
-to be applied. We model a long product of Gaussian primes by
-a radial density times a finite sum of local corrections. The
-corrections serve two purposes. They reproduce the distribution
-of the prime product in small residue classes, giving the variance
-estimate for principal characters. They also give the singular
-product $S$ of the sieve when averaged on a line of fixed
-determinant. Between these two calculations we explain why the
-cubic test suffices to replace the prime product by the model.
+The columns will lie in a pair of ideals of the order
+$\mathcal O=\Z[\theta]$, $\theta=\sqrt{-ab}$ with positive imaginary
+part. We choose the two ideals together. The coefficient of
+$\theta$ gives a pairing of absolute determinant $a$. We absorb
+this fixed index into the shorter column and show that the resulting
+column is still primitive. The lattice estimates then apply with
+determinant exactly $y^3$. We first describe
+the distribution of a product in a single ideal.
 
-\subsection{Prime products and their local model}
-Set $L=\log X$, $V=\sqrt X$, $Y=X^{1/6}$,
-$X^{.51}\le N\le X^{.58}$, $M=X/N$. Let $W$ be smooth,
-nonnegative, supported compactly inside $(1/2,3/4)$,
-with $\int W=1$. Use the single family $\mathcal Y$ of
-Section~\ref{sec:labels} for all tests at this $X$, with
-roughness $C$ fixed sufficiently large as specified below.
-Its elements are squarefree in $(.55Y,.65Y)$ with primes
-above $L^C$, and $B_0=|\mathcal Y|\gg_C YL^{-1650}$.
-Use $f,f_0$ of Section~\ref{sec:densities} with
-$b_y=\ind_{\mathcal Y}(y)$. Thus the comparison normalization is
+\subsection{Invertible ideals and local coordinates}\label{sec:order-facts}
+
+We will count prime ideal products in every ideal class. Put
 \[
- Q_0=VB_0/2,\quad M_0=SQ_0/L,\qquad
- S=\prod_p\frac{1-g(p)}{1-1/p},
+ c_{\mathcal O}=\sqrt{ab},\qquad
+ h_{\mathcal O}=|\operatorname{Pic}(\mathcal O)|,\qquad
+ u_{\mathcal O}=|\mathcal O^\times|.
 \]
-in increasing order, with $g(p)=2/p$ at split primes and zero
-otherwise. In particular $S$ is independent of the choice of $C$.
-
-Use two lists of scales and weights,
-of lengths $m,m'$ with $m\ge2$, $m'\ge1$, $m+m'\le40$.
-Their products are $\asymp N,M$, respectively, and each scale
-$P_i\ge X^{.024}$. We shall need only lists meeting the interior
-and band restrictions of Section~\ref{sec:bands}. Let $F(z)$ and $G(w)$ count
-ordered products of Gaussian primes of odd rational prime norm,
-including all associates, with weights $\prod_i g_i(\Nm\pi_i/P_i)$
-in their respective lists. Here $\Nm z=|z|^2$ and $g_i$ are
-nonnegative smooth functions with uniformly bounded derivatives
-and support in a fixed compact subset of $(0,\infty)$.
-In both functions impose primitivity and odd norm on the output.
-For Gaussian arguments the constraint is $[\bar z,w]=\Im(zw)$.
-In real determinant sums the first column therefore represents
-$\bar z$. Conjugating all its factors shows that $F(\bar z)=F(z)$.
-The model below is also invariant under conjugation, so this
-identification leaves the discrepancy unchanged.
-
-For each list define a density $D$ by
+Here the Picard group consists of invertible fractional ideals
+modulo principal fractional ideals. For such an ideal $A$ set
 \[
- \int \varphi(t) D(t)\,dt =
- \int \varphi\left(\prod_i n_i\right)
-       \prod_i \frac{g_i(n_i/P_i)\,dn_i}{\log n_i}
+ N(A)=\frac{\operatorname{covol}_{\mathbb C}(A)}{c_{\mathcal O}},
+ \qquad n_A(z)=\frac{|z|^2}{N(A)},\qquad I_A(z)=(z)A^{-1}.
 \]
-for continuous test functions $\varphi$, integrating over the
-supports of the bumps. Denote the two densities by $D_l,D_r$.
-For every fixed $j$, $(t\partial_t)^jD(t)\ll_j 1$ uniformly.
-Indeed, solving for the last variable leaves integrations over
-fixed logarithmic widths in the others.
+Here $c_{\mathcal O}$ is the complex covolume of the order.
+For ideals of $\mathcal O_K$ use the analogous norm with its
+own covolume in the denominator. For integral ideals the norm
+is the index in the corresponding order.
+We give the facts needed at the conductor as well as away from it.
 
+An invertible ideal is proper, meaning its multiplier ring is
+$\mathcal O$, by cancellation. Conversely, scale a proper ideal to
+$H=\Z+\Z v$ and write $d v^2+e v+j=0$ in primitive integral form
+with $d>0$. Testing multiplication on $1,v$ gives multiplier ring
+$\Z+\Z d v$. Also $H\bar H$ is spanned by $1,v,-e/d,j/d$, so it
+is $d^{-1}\mathcal O$. This proves invertibility.
+
+Subscripts $p$ on lattices denote tensoring with $\Z_p$.
+There is a generator $\lambda_p$ with $A_p=\lambda_p\mathcal O_p$.
+Indeed, in each local ring at a maximal ideal of $\mathcal O_p$,
+one summand of an expression for $1$ from $A_p A_p^{-1}$ is a
+unit, and its first factor generates there. Choose a simultaneous
+generator modulo the finitely many maximal ideals by the Chinese
+remainder theorem and apply Nakayama's lemma. The valuation of
+$N(A)$ equals that of the determinant $\lambda_p\bar\lambda_p$
+of multiplication. Thus $N$ is multiplicative,
+$A\bar A=N(A)\mathcal O$, and extension $A_K=A\mathcal O_K$
+to the maximal order preserves the ideal norm. For maximal order
+ideals we take the covolume relative to $\mathcal O_K$, using
+the same symbol $N$ when the order is clear. Each assertion can
+be checked at every $p$ using these generators. In particular,
+for $0\ne z\in A$, $I_A(z)$ is integral of norm $n_A(z)$.
+In any integral basis $n_A$ is a positive definite integral
+quadratic form, locally the order norm times a $p$-adic unit
+after writing $z=\lambda_p v$.
+
+A class in $A/qA$ generates this module over $\mathcal O/q\mathcal O$
+exactly when $(n_A(z),q)=1$, since multiplication by $v$ is
+invertible locally exactly when its determinant is a unit.
+By the same local identifications the number of generators is
+\[
+ \Phi_{\mathcal O}(q)=|(\mathcal O/q\mathcal O)^\times|
+   =q^2\prod_{p\mid q}(1-1/p)(1-\chi_{\mathcal O}(p)/p).
+\]
+Indeed the proportion is determined modulo $p$. In the maximal
+order the reduction is a product of two fields of size $p$,
+a field of size $p^2$, or the dual numbers over $\Z/p\Z$,
+according as $\chi(p)=1,-1,0$. At $p\mid f_{\mathcal O}$
+the order itself reduces to the dual numbers, as is seen in a
+basis $1,f_{\mathcal O}\omega$ with $1,\omega$ an integral basis
+of $\mathcal O_K$. Write $\Phi_K$ for the maximal order version.
+
+Put $d=f_{\mathcal O}$ for the conductor calculation. We have
+$\mathcal O=\Z+d\mathcal O_K$, with conductor ideal $d\mathcal O_K$
+by the same basis. Extension and contraction biject the integral
+ideals prime to $d$ in the two orders, preserving products and
+norms. Locally the rings coincide away from $d$, and at primes
+dividing $d$ the ideals are the full local rings. This proves
+the assertions and gives invertibility and unique factorization
+of these ideals from the corresponding facts in $\mathcal O_K$.
+Every invertible class has an integral representative prime to
+any prescribed integer $q$. For the inverse class of $A$ take
+$I_A(z)$ with $z$ a generator modulo $q$.
+
+Write $u_K,h_K$ for the maximal order constants. We recall the
+exact sequence (also \cite[Theorem~6.5]{KoppLagarias})
+\[
+ 1\longrightarrow\mathcal O_K^\times/\mathcal O^\times
+ \longrightarrow
+ \frac{(\mathcal O_K/d\mathcal O_K)^\times}{(\Z/d\Z)^\times}
+ \longrightarrow\operatorname{Pic}(\mathcal O)
+ \longrightarrow\operatorname{Pic}(\mathcal O_K)
+ \longrightarrow 1 .
+\]
+For $d=1$ the first two groups after $1$ are trivial.
+For $d>1$ send a residue lifted to $\alpha\in\mathcal O_K$
+to the class of the contraction of $\alpha\mathcal O_K$.
+This is multiplicative. Two lifts $\alpha,\beta$ of unit residues
+give the same class exactly when the ratio $\alpha/\beta$, up to
+a global maximal order unit, belongs to $\mathcal O_p^\times$
+at every $p\mid d$. Indeed any scalar relating the contractions
+must have this form by extension, and the local conditions then
+suffice by inspection at every prime. At $p\mid d$ the condition
+is reduction to a scalar unit modulo $d(\mathcal O_K)_p$.
+This proves well-definedness and exactness at the residue group.
+The first map is reduction, injective since a maximal order unit
+reducing to a scalar unit and its inverse both belong to $\mathcal O$.
+Representing classes by ideals prime to $d$ proves surjectivity
+of extension and identifies its kernel with the indicated image.
+
+Taking sizes and using the quadratic class number formula gives
+\begin{equation}\label{eq:order-class-number}
+ \frac{h_{\mathcal O}}{u_{\mathcal O}}
+ =\frac{h_K}{u_K}\,d\prod_{p\mid d}(1-\chi(p)/p)
+ =\frac{c_{\mathcal O}}{\pi}L(1,\chi)
+                       \prod_{p\mid d}(1-\chi(p)/p).
+\end{equation}
+For clarity, the maximal order identity follows by counting ideals
+of norm at most $T$ in the inverse of the class of each fixed
+representative $H$ of
+$\mathcal O_K$. Count nonzero $z\in H$ in the disk
+$|z|^2\le T N(H)$ and divide by $u_K$. This gives
+$\pi T/(u_K\operatorname{covol}_{\mathbb C}(\mathcal O_K))
++O_H(\sqrt T+1)$. The class group is finite since Minkowski's
+theorem in this disk gives an integral representative of bounded
+norm in each class. Summing over the classes and taking
+the residue by partial summation gives the result from
+$\zeta_K(s)=\zeta(s)L(s,\chi)$ and
+$\operatorname{covol}_{\mathbb C}(\mathcal O_K)=c_{\mathcal O}/d$.
+
+\subsection{Prime products in ideal coordinates}
+
+For now $N$ denotes the scale of either product. Take
+$1\le m\le40$, $P_i\ge X^{.024}$,
+$\prod_iP_i\asymp N$ and $X^{.4}\le N\le X^{.6}$.
+The $g_i$ are nonnegative smooth functions with uniformly bounded
+derivatives of all orders including zero, supported in a fixed
+compact subset of $(0,\infty)$. Define $D$ by
+\[
+ \int H(t)D(t)\,dt=
+ \int H\Big(\prod_i t_i\Big)
+       \prod_i\frac{g_i(t_i/P_i)\,dt_i}{\log t_i}
+\]
+for continuous tests, integrating over the supports. Then
+$D$ is supported on $t\asymp N$ and
+$(t\partial_t)^j D(t)\ll_j1$. Solving for the last variable
+leaves integrations with measure $dt_i/t_i$ over intervals
+of bounded logarithmic length.
+
+Call $z\in A$ primitive if $z\notin pA$ for every rational
+prime $p$. On such elements put
+\[
+ F_A(z)=
+ \sum_{\ideal{p}_1\cdots\ideal{p}_m=I_A(z)}
+         \prod_i g_i(N(\ideal{p}_i)/P_i),
+\]
+and put $F_A=0$ elsewhere. The sum runs over ordered tuples
+of prime ideals prime to $P$ with rational prime norms. Each
+tuple occurs once at each eligible $z$. Thus $F_A\ll1$ by
+unique factorization, which leaves at most $m!$ orderings.
+For $(t,P)=1$ there are at most $\tau(t)$ ideals of norm $t$
+by the splitting law, and hence at most $u_{\mathcal O}\tau(t)$
+elements of normalized norm $t$ in $A$, by counting generators
+of $AI_A(z)$. Consequently every fixed moment of
+$\tau(n_A(z))$ summed on $n_A(z)\asymp N$ prime to $P$ is
+$O(NL^{O(1)})$, by the ordinary divisor moment bound.
+
+Use coordinates in any lattice basis of $A$, of either orientation.
+Write $d_A z$ for coordinate area, so the complex area element
+is $c_{\mathcal O}N(A)\,d_A z$. Put
+$z_A(t,\varphi)=\sqrt{N(A)t}\,e^{i\varphi}$.
+
+\begin{lemma}\label{lem:ray-products}
+Let $P\mid q$, $q\le L^B$, and let $\alpha$ generate $A/qA$.
+For any coordinate box $\Omega$ and fixed $B,J>0$,
+\begin{equation}\label{eq:ray-products}
+ \sum_{\substack{z\in A\cap\sqrt N\,\Omega\\z\equiv\alpha\bmod qA}} F_A(z)
+ =\frac{u_{\mathcal O}}{h_{\mathcal O}\Phi_{\mathcal O}(q)}
+   \int_0^\infty\int_0^{2\pi}
+    \ind_{\sqrt N\,\Omega}(z_A(t,\varphi))
+    \frac{d\varphi}{2\pi}\,D(t)\,dt
+     +O_{B,J}(NL^{-J}).
+\end{equation}
+The integral equals
+$(c_{\mathcal O}/\pi)\int_{\sqrt N\,\Omega}D(n_A(z))\,d_A z$.
+The error is uniform in the ideal, basis, box and generator.
+Nongenerator classes modulo $qA$ have empty support for large $X$. Without box or
+residue restrictions, for $\|H\|_\infty+\operatorname{Var}(H)\le1$,
+\begin{equation}\label{eq:ray-radial}
+ \sum_{z\in A}F_A(z)H(n_A(z))
+ =\frac{u_{\mathcal O}}{h_{\mathcal O}}\int H(t)D(t)\,dt
+       +O_J(NL^{-J}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first count a single prime in a fractional ideal $U$ of
+$\mathcal O_K$. Take $T=P_i$ and modulus $k=dq$ with
+$d=f_{\mathcal O}$. In any generator class modulo $kU$, count
+$z\in U$ with $zU^{-1}$ prime, weighted by $\log(|z|^2/N(U))$.
+On open convex subsets of $|z|^2\ll T N(U)$ the measure is
+\[
+ \frac{u_K}{h_K\Phi_K(k)}
+ \frac{d\operatorname{area}_{\mathbb C}(z)}{\pi N(U)}
+ \quad\text{up to } O_{B,J}(T L^{-J})
+\]
+for every fixed $J$. Here we use Mitsui's theorem
+\cite[p.~35]{Mitsui} in the formulations
+\cite[Theorems~1.2.1 and 3.1.1]{Kai}. The regulator is one,
+$\log T\asymp L$, and the modulus norm $k^2$ is polylogarithmic.
+Uniformity in $U$ follows also by scaling from one representative
+per class, since complex multiplication is a similarity.
+
+To see explicitly why the possible exceptional term in the
+fractional ideal formulation is negligible, compare the two
+cited theorems for $U=\mathcal O_K$, residue $1$ and the open
+disk $|z|^2<T$. The exceptional character is real and trivial
+at infinity by connectedness of $\mathbb C^\times$, so takes
+value one throughout this test. For an exceptional zero $\beta$,
+comparison therefore bounds
+$T^\beta/(\beta\Phi_K(k))\ll_{B,J}TL^{-J}$, by polar integration
+of $|z|^{2(\beta-1)}$. This bounds the absolute exceptional term
+for general $U$ as well, by integrating over the containing disk
+after scaling by $N(U)^{-1/2}$.
+
+Take $U=A_K$. We have $[A_K:A]=d$ by covolumes and
+$dA_K\subset A$. Thus a generator class modulo $qA$ is the
+disjoint union of exactly $[qA:dqA_K]=d$ classes modulo $kA_K$.
+All generate there by the local description, since every prime
+of $k$ divides $q$. On these classes $I_A(z)$ is prime to $d$,
+so primality agrees with that after extension. The resulting
+coefficient is
+\[
+ \frac{d u_K}{h_K\Phi_K(dq)}
+      =\frac{u_{\mathcal O}}{h_{\mathcal O}\Phi_{\mathcal O}(q)}
+\]
+by \eqref{eq:order-class-number} and the local unit proportions.
+Discard primes of degree two at cost $O(\sqrt T\log T)$, as
+each has norm a rational prime square and at most $u_K$ generators
+in the count. On $n_A(z)\asymp T$ all remaining norms exceed $q$.
+
+Intersect the test box with disks centered at zero. Open interiors
+are convex. Boundary arcs and segments together contain
+$O(1+\sqrt T)$ lattice points inside the norm cutoff, since distinct
+points are separated by at least $\sqrt{N(A)}$ by integrality
+of $n_A$. This also covers degenerate boxes. Partial summation
+removes the logarithm and inserts $g_i(t/T)$ with $t=n_A(z)$,
+allowing any further interval restriction on $t$. The error
+remains $O_{B,J}(TL^{-J})$. The complex measure divided by
+$\pi N(A)$ is $dt\,d\varphi/(2\pi)$. This gives the single-prime
+estimate since a prime norm forces primitivity.
+
+We will also use the resulting measure
+$g_i(t/T)\,dt/\log t$ for the unrestricted sum over prime
+\emph{ideals} of rational prime norm on any norm interval,
+with the same error. Indeed take $q=P$, sum the single-prime
+formula over generator classes and one ideal $A$ per Picard
+class with no box cut, and divide by $u_{\mathcal O}$. Each
+prime ideal occurs for just one class and has that many lifts.
+
+For a product temporarily omit primitivity. Fix the first
+$m-1$ prime ideals with product $\ideal{b}$ of norm $s$.
+The last prime is counted in $A'=A\ideal{b}$, with
+$n_{A'}(z)=n_A(z)/s$. Since $(s,q)=1$, inclusion identifies
+$A'/qA'$ with $A/qA$, preserving generator classes. The original
+box remains an intersection of four half planes, sufficient
+in the single-prime argument. The resulting main integral
+uses $g_m(t_m/P_m)\,dt_m/\log t_m$ and tests the box at
+$z_A(s t_m,\varphi)$ with uniform angle. Summing the errors
+costs $O_{B,J}(NL^{-J})$ by the trivial $O(P_i)$ counts at
+the other positions.
+
+Replace those remaining prime ideal sums successively by their
+unrestricted measures. With the angle and all other norms
+fixed, each box test restricts the varying norm to an interval,
+since the point moves monotonically along a ray. Thus each
+replacement has the same total error bound. The defining
+identity for $D$ now gives the asserted integral.
+
+Finally, if $z\in pA$ then $p^2\mid n_A(z)$, so two positions
+have the same rational norm. Their scales must be comparable.
+There are at most two ideal choices over each prime, and the
+tuple gives at most $u_{\mathcal O}$ generators. Counting the
+common prime and all other positions trivially thus costs
+$O(N X^{-.024})$. This restores primitivity. The support
+assertion follows from all primes exceeding $q$, and the
+coordinate integral follows by change of area. The proof also
+allows an interval cut on the product norm throughout, so
+summing classes at $q=P$ and partial summation give
+\eqref{eq:ray-radial}.
+\end{proof}
+
+\subsection{The two columns}
+
+Let $\ideal{i}=a\Z+\theta\Z$. This is an ideal of norm $a$,
+and $\ideal{i}^2=a\mathcal O$ since $(a,b)=1$. In particular
+it is invertible. For every class choose one fixed invertible
+representative $\ideal{a}$, and put
+$\ideal{b}=\ideal{i}\ideal{a}^{-1}$. Then $\ideal{b}$
+also runs through a full set of representatives. Write
+\[
+ zw=a\,\xi(z,w)+\theta\,\eta(z,w)
+ \qquad(z\in\ideal{a},\ w\in\ideal{b}).
+\]
+Both forms are integral and bilinear, and
+\[
+ n_{\ideal{a}}(z)n_{\ideal{b}}(w)
+      =a\xi(z,w)^2+b\eta(z,w)^2 .
+\]
+In particular a representation corresponds to $\xi=x$, $\eta=y^3$.
+
+\begin{lemma}\label{lem:pairing}
+Use fixed integral bases of the two ideals, writing elements also
+as coordinate columns. There is an integral matrix $\mathsf D$ with
+$|\det\mathsf D|=a$ such that $\eta(z,w)=[z,\mathsf D w]$. If $w$ is primitive
+and $(n_{\ideal{b}}(w),P)=1$, then $\mathsf D w$ is primitive.
+For such a $w$ and any fixed integral value of $\eta$, the possible
+$\xi$ form a single progression of spacing $n_{\ideal{b}}(w)$,
+each attained once.
+\end{lemma}
+\begin{proof}
+In the basis $1,\theta$ the coefficient of $\theta$ in a product
+has matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+On the two ideals this gives an integral pairing of absolute
+determinant $N(\ideal{a})N(\ideal{b})=a$. Composing its matrix
+on the left with the inverse of the standard alternating matrix
+gives $\mathsf D$. For $p\nmid a$, primitivity at $p$ is preserved by $\mathsf D$.
+For $p\mid a$, multiplication by $w$ maps $\ideal{a}$ onto
+$\ideal{i}$ locally, since the inclusion $w\ideal{a}\subset
+\ideal{i}$ has index $n_{\ideal{b}}(w)$ prime to $p$.
+Thus $\eta(\cdot,w)$ is surjective modulo $p$, as required.
+It is now surjective over $\Z$. The image of $z\mapsto(\xi,\eta)$
+has index $n_{\ideal{b}}(w)$ by the same inclusion. Choose an image vector $(\xi_1,1)$ and a positive generator
+$(s,0)$ of the horizontal intersection. These form a basis, so
+$s=n_{\ideal{b}}(w)$. Multiplication by $w$ is injective.
+\end{proof}
+
+Return to the two lists of Section~\ref{sec:bands}, of lengths
+$m\ge2$, $m'\ge1$, $m+m'\le40$. Their products of scales are
+$N$ and $\asymp M=X/N$, where $X^{.51}\le N\le X^{.58}$ and
+each scale is at least $X^{.024}$. Use the smooth weights above,
+nonnegative with uniformly bounded derivatives on fixed compact
+supports in $(0,\infty)$. Write $F_{\ideal{a}}$ and
+$G_{\ideal{b}}$ for the two prime ideal product weights, with
+densities $D_l,D_r$. In both impose primitivity. The right
+weight on integer columns assigns $G_{\ideal{b}}(w)$ to $\mathsf D w$
+and zero off this sublattice. This support restriction is harmless
+because the rank approximation is uniform in the vertex weights.
+
+Use the single family $\mathcal Y$ of Section~\ref{sec:labels}
+and the representation weight of Section~\ref{sec:densities}
+with $b_y=\ind_{\mathcal Y}(y)$. Denote the prescribed residue
+of $x$ by $r_0$. We need the condition $\xi(z,w)\equiv r_0\bmod P$.
+Its indicator is a sum of a bounded number of products
+$\rho(z)\rho'(w)$ of individual class indicators modulo $P$.
+We will make the replacement separately with each such product.
+
+\subsection{A local model on the longer column}
 There is an analogy with the model for the longer product in
 the octal argument of \cite[\S12.1]{Tseng}. There the density
 under multiplication is corrected on odd integers by a truncated
@@ -3757,31 +4186,35 @@ the Ramanujan sum, the centered term is
 Here we center the norm condition relative to \emph{primitive
 columns}. This changes the denominator, and at inert primes the
 correction vanishes. We also need to average the resulting model
-on determinant lines. Set
+on determinant lines. Set $R=X^{.000001}$ and, for $p\nmid P$, put
+$\beta_p=(p-\chi(p))/(p+1)$, using the field character of
+Section~\ref{sec:densities}. Define
 \[
- \delta_0=4/\pi^2,\quad R=X^{.000001},\quad
- \beta_p=\frac{p-\chi_{-4}(p)}{p+1}\quad(p>2),
+ J_R(z)=\sum_{\substack{d\le R\\(d,P)=1\\d\ {\rm squarefree}}}
+      \prod_{p\mid d}\left(
+      \frac{\ind_{p\nmid n_{\ideal{a}}(z)}}{\beta_p}-1\right),
+ \qquad
+ F_{0,\ideal{a}}(z)=
+ \frac{u_{\mathcal O} c_{\mathcal O}}{\pi h_{\mathcal O}\delta_0}
+ D_l(n_{\ideal{a}}(z))J_R(z).
 \]
+Use this model on primitive elements with normalized norm prime
+to $P$, extending it by zero elsewhere. In estimates on one pair
+of residue classes abbreviate
 \[
- J_R(z)=\sum_{\substack{d\le R\\d\ {\rm odd,\ squarefree}}}
-         \prod_{p\mid d}\left(\frac{\ind_{p\nmid\Nm z}}{\beta_p}-1\right),
- \qquad F_0(z)=\frac{4^m}{\pi\delta_0}D_l(\Nm z)J_R(z),\qquad
- E=F-F_0 .
+ F=\rho F_{\ideal{a}},\qquad F_0=\rho F_{0,\ideal{a}},
+ \qquad E=F-F_0,\qquad G=\rho'G_{\ideal{b}}.
 \]
-These formulas define the model on primitive vectors of odd norm.
-We extend $F_0$ by zero elsewhere unless explicitly stated
-otherwise. The constant $\delta_0$ is the density of the allowed
-vectors. The factor $\beta_p$ is the fraction of them with norm
-prime to $p$, as verified below.
-
-Unique factorization bounds $F,G$ by constants.
-Even after extension $|J_R(z)|\ll L^{O(1)}\tau(\Nm z)$ on
-the annulus. Indeed primes dividing the norm cost at most one
-in a local term, other primes at most $2/(p-1)$, so expand
-absolutely and use Mertens. All annular sums of fixed moments of
-$E$ are $\ll NL^{O(1)}$ by $r_2(n)\le4\tau(n)$ and the ordinary
-divisor moment bounds. The latter also follow from bounding
-$\sum_{n\le T}\tau(n)^j/n$ by its partial Euler product.
+All these weights live on primitive columns in their respective
+ideal bases. The two actual product weights are bounded by constants
+by ideal factorization. Even on dropping primitivity the sum
+$J_R$ is bounded by $L^{O(1)}\tau(n_{\ideal{a}}(z))$ on the
+annulus. Indeed the absolute local term is at most one at primes
+dividing the norm and at most $2/(p-1)$ elsewhere. Expand absolutely
+and use Mertens. For a given normalized norm $n$ prime to $P$
+there are at most $u_{\mathcal O}\tau(n)$ elements, by counting
+ideals and generators. Thus the absolute moments of every fixed
+order of $E$ sum to $O(NL^{O(1)})$.
 
 \subsection{The principal endpoint}
 \begin{proposition}\label{prop-principal-endpoint}
@@ -3796,107 +4229,61 @@ axis-parallel boxes in the normalized plane and classes modulo
 $q\le L^b$ for every fixed $b$. The required bound is
 $O_{b,J}(NL^{-J})$ for arbitrary fixed $J$.
 
-\paragraph{Gaussian primes in sectors.}
-We use Mitsui's prime number theorem \cite[p.~35, (4.1)]{Mitsui}.
-For a modern formulation with logarithmic weights see
-\cite[Theorem~1.2.1]{Kai}. Write $\Phi(q)=|(\Z[i]/q\Z[i])^\times|$, with $\Phi(1)=1$.
-For an annular sector $\mathcal D$ centered
-at zero with both radii $\asymp\sqrt{P_i}$ and a unit class $a\bmod q$,
+By splitting into a bounded number of classes, take $P\mid q$
+and incorporate $\rho$ into the class test. By
+\eqref{eq:ray-products}, on each generator class the main
+term for the prime product in an unscaled coordinate box $\Omega$ is
 \[
- \sum_{\substack{\varpi\in\mathcal D\ {\rm prime}\\
-                  \varpi\equiv a\bmod q}}\log\Nm\varpi
-   = \frac{4\,\operatorname{area}(\mathcal D)}{\pi\Phi(q)}
-        +O_{b,J}(P_iL^{-J}).
+ \frac{u_{\mathcal O}c_{\mathcal O}}{\pi h_{\mathcal O}
+               \Phi_{\mathcal O}(q)}
+       \int_{\Omega}D_l(n_{\ideal{a}}(z))\,dz ,
 \]
-Indeed the modulus ideal has norm $q^2$, admissible since
-$\log \sqrt{P_i}\asymp L$, and the Gaussian field has four
-roots of unity, class number and regulator one. Ordinary planar
-Lebesgue measure is used.
-Subtract two of Mitsui's angular cuts and two radial cuts.
-This gives uniformity in all the endpoints. Partial summation
-converts between the weighted and unweighted estimates since
-both radii are comparable to $\sqrt{P_i}$. In particular, removing
-the logarithm gives planar measure
-\[
-            \frac{4\,d\operatorname{area}(z)}
-                 {\pi\Phi(q)\log|z|^2}
-\]
-per unit class on each annular sector, again with error
-$O_{b,J}(P_iL^{-J})$. Boundary points, inert prime generators and the ramified
-prime cost $O(\sqrt{P_i}L)$ before removing logarithms. All
-remaining prime norms exceed $q$, so only unit classes occur.
-
-\paragraph{The measure of the prime product.}
-Multiply these independent measures, subdividing each normalized
-radius and angle into intervals of mesh $L^{-J'}$. The cells
-meeting the product box boundary have combined relative volume
-$O(L^{-J'})$, since varying the last factor applies a uniformly
-invertible linear map for every choice of the preceding normalized
-factors. The smooth weights also vary by $O(L^{-J'})$ per cell.
-Choose $J'$ first large compared to the requested accuracy and
-then the prime theorem accuracy large enough to sum the errors
-over all cells and residue tuples. Removing repeated rational norms costs
-$O(NX^{-.024+o(1)})$, by fixing any two equal positions
-(comparable scales) and counting their possible common prime
-and the remaining primes trivially. This also bounds the nonprimitive products,
-each of which contains two factors above a common rational prime.
-In the continuous measure the product angle is uniform, being a
-sum of independent uniform angles modulo $2\pi$. Likewise the
-product class is uniform among the units. Since polar area is
-$\pi\,dn\,d\theta/(2\pi)$ with $n$ the norm, for any box $\Omega$
-and any class $a$ we obtain
-\begin{equation}
- \sum_{\substack{z\in\Omega\\z\equiv a\bmod q}} F(z)
- =\frac{4^m}{\pi}
-   \frac{\ind_{a\ {\rm unit}\bmod q}}{\Phi(q)}
-   \int_{\Omega}D_l(|z|^2)\,d\operatorname{area}(z)
-    +O_{b,J}(NL^{-J}).\label{eq:10:P}
-\end{equation}
+where $dz$ gives a fundamental cell area one and
+$\Phi_{\mathcal O}(q)=|(\mathcal O/q\mathcal O)^\times|$.
+On other classes the sum vanishes since all prime norms exceed $q$.
 
 \paragraph{Matching the local measure.}
 For the model expand $J_R$ and use lattice counting in each
-class modulo $2qd$. For a smooth scaled radial weight on a box,
+class modulo $qd$. For a smooth scaled radial weight on a box,
 M\"obius inversion of the common divisor gives the primitive local
 density times the integral, with error $O(\sqrt N L)$ per class.
 In fact a common divisor $b'\ll\sqrt N$ gives an empty class or a
-translated square grid of spacing $\operatorname{lcm}(2qd,b')$.
+translated square grid of spacing $\operatorname{lcm}(qd,b')$.
 The perimeter and smooth variation error is $O(1+\sqrt N/b')$,
 uniformly in the class. The omitted density tail contributes at
 most $O(N\sum_{b'\gg\sqrt N}(b')^{-2})=O(\sqrt N)$. Each local
 factor in $J_R$ has modulus at most one. Summing over $d\le R$
-and up to $(2qd)^2$ classes costs $O(R^3 L^{O(1)}\sqrt N)$ in
+and up to $(qd)^2$ classes costs $O(R^3 L^{O(1)}\sqrt N)$ in
 errors, a power saving. The main density factors by the Chinese
 remainder theorem.
-Primitive odd norm has density
-$\frac12\prod_{p>2}(1-p^{-2})=\delta_0$. Conditional on this,
-the reductions at different primes are independent and uniform
-among primitive classes (of odd norm at two), at every prime
-power. Indeed each primitive class has lifts of equal density
-and is unaffected by further exclusions at that prime. At odd
-$p$ the eligible projective directions number $p+1$. For units
-we remove two of these when $p$ splits and none when it is
-inert. This gives the unit fraction $\beta_p$. Hence every
-term with $d\nmid q$ contains a centered factor independent
-of the residue test and the other factors. Since $q<R$ for large
-$X$, the sum over the remaining $d$ gives
+At $p\mid P$ require a local generator, of density
+$(1-1/p)(1-\chi_{\mathcal O}(p)/p)$. Elsewhere require primitivity,
+of density $1-p^{-2}$. Thus the combined density is $\delta_0$.
+Under these conditions the local classes at any finite set of
+prime powers are independent and uniform among the eligible ones,
+since each such class has lifts of equal density. At $p\nmid P$
+there are $p+1$ primitive directions. The norm condition for a
+generator removes two if $p$ splits and none if it is inert,
+giving the conditional fraction $\beta_p$. Thus every term
+with $d\nmid q$ has a centered factor independent of the residue
+test and of the other factors. Since $q<R$ for large $X$, summing
+the remaining terms gives
 \[
-     \prod_{\substack{p\mid q\\p>2}}
-           \frac{\ind_{p\nmid\Nm z}}{\beta_p}.
+ \prod_{\substack{p\mid q\\p\nmid P}}
+       \frac{\ind_{p\nmid n_{\ideal{a}}(z)}}{\beta_p}.
 \]
-This conditions exactly on units at all odd primes of the
-modulus, including for tests at higher powers. Odd norm already
-does so at two. Multiplying by $4^m/(\pi\delta_0)$ cancels the
-primitive odd density and gives \eqref{eq:10:P} for $F_0$. Subtraction
-proves the claimed cancellation for $E$.
+This conditions on generators at every prime of the modulus,
+including for tests at higher powers. Cancelling $\delta_0$
+now gives exactly the same main term for the model. This proves
+the required cancellation.
 
 \paragraph{Application to the variance.}
 Box partial summation shows the same cancellation after multiplying
 by either phase in $\mathcal T$, at any fixed polylogarithmic
 frequency, and after restriction to a polylogarithmic residue
-class (combine moduli). Conjugation causes no difficulty.
-By Theorem~\ref{thm-determinant-variance}, for two primitive divisor bounded
-weights $U,V'$ of this scale with one satisfying the above
-cancellation we have
+class (combine moduli). These operations preserve the moment
+bounds, as does complex conjugation.
+By Theorem~\ref{thm-determinant-variance}, for two weights $U,V'$ on primitive columns of this scale satisfying the moment bounds, with one satisfying the above cancellation we have
 \[
     \sum_t\left|\sum_{[z,w]=t}U(z)V'(w)\right|^2
                        \ll_J N^3 L^{-J}.
@@ -3930,7 +4317,7 @@ Fix $k\ge84$ and $D>0$. For each list assign to every label
 a divisor $h$ with target $(NL^{-D})^{1/k}$ as in
 Section~\ref{sec:labels}. For the lists meeting the good comparison regions
 of Section~\ref{sec:bands}, suppose that $\mathcal C$ of
-Section~\ref{sec:descent} holds for $E$ on each dyadic
+Section~\ref{sec:descent} holds for $E$ for every ideal representative and every residue test on each dyadic
 group of the assigned divisors $h$, uniformly in the lists.
 It suffices to assume one fixed accuracy and fixed smoothness
 bounds, chosen independently of $D$ and the roughness $C$. Then, for sufficiently large $C$, all
@@ -3941,18 +4328,20 @@ the comparisons required on these regions hold and
 \end{proposition}
 The proof occupies the rest of this section. We first obtain, with a sufficiently large fixed $A$, the estimate
 \begin{equation}
- \sum_{z,w}E(z)G(w)W(\Re(zw)/V)
-       \sum_{y\in\mathcal Y}\ind_{\Im(zw)=y^3}
+ \sum_{z,w}E(z)G(w)W(\xi(z,w)/V)
+       \sum_{y\in\mathcal Y}\ind_{\eta(z,w)=y^3}
                \ll VY L^{-A}.\label{eq:10:1}
 \end{equation}
 \paragraph{Edge moments and assignment of divisors.}
 By Section~\ref{sec:densities}, for any fixed $j\ge0$, uniformly in the labels,
 \[
- \sum_{|x|\ll V}\tau(x^2+y^6)^j\ll V L^{O_j(1)} .
+ \sum_{|x|\ll V}\tau(ax^2+by^6)^j\ll V L^{O_j(1)} .
 \]
-There are at most
-$4\tau(x^2+y^6)^2$ Gaussian factorizations $zw=x+i y^3$,
-and each norm divides $x^2+y^6$. Hence fixed absolute moments
+For $zw=ax+\theta y^3$ contributing to a moment, the integer
+$n=ax^2+by^6$ is prime to $P$. The two integral ideals
+$(z)/\ideal{a},(w)/\ideal{b}$ factor $(ax+\theta y^3)/\ideal{i}$.
+There are at most $u_{\mathcal O}\tau(n)^2$ such pairs of elements,
+including units, and each normalized norm divides $n$. Hence fixed absolute moments
 of all weights on the edges (even with the extended model) sum
 to $\ll VY L^{O(1)}$ independently of $C$ in the exponent.
 Where $(x,y)>1$ there are $O(VL^{1-C})$ choices per label, so
@@ -3971,7 +4360,7 @@ $K,J$, controlling basis size and rank approximation respectively.
 Use the primitive annuli
 of radii $\sqrt{N'},\sqrt{M'}$ enlarged by $L^{2K+2}$ in either
 direction. For a given $h$, write $\mathcal S_h$ for its assigned
-quotient labels $s=y/h$. The tuned rank theorem applies to
+quotient labels $s=y/h$. Theorem~\ref{thm:quotient-graphs} applies to
 \[
                (Y')^{-1}\sum_{s\in\mathcal S_h}
                               \ind_{[u,v]=s^3}
@@ -3985,31 +4374,31 @@ By the same theorem the first can be taken of norm $L^{O_K(1)}$.
 All these exponents are independent of $C,D$.
 
 \paragraph{A partition over bases.}
-Both primitive endpoints on an original edge determine the same
+Both primitive endpoints $z,\mathsf D w$ on an original edge determine the same
 line modulo $h^3$, by the determinant condition at each prime
 power. Weight the positive bases $B$ of its inverse image lattice
-as follows. Take a smooth nonnegative bump $\rho$ bounded by one,
+as follows. Take a smooth nonnegative bump $\Psi$ bounded by one,
 equal to one on the Frobenius norm ball of radius $L^K$ and zero
 outside the doubled ball, with bounded derivatives. Choose smooth
-$b\ge0$ with $tb(t)\le1$ for $t\ge0$ and equality for $t\ge1$.
+$b_*\ge0$ with $tb_*(t)\le1$ for $t\ge0$ and equality for $t\ge1$.
 Use the weight
 \[
- c(A')=\rho(A')b\left(\sum_{\gamma\in{\rm SL}_2(\Z)}
-                            \rho(A'\gamma)\right),\qquad
+ c(A')=\Psi(A')b_*\left(\sum_{\gamma\in{\rm SL}_2(\Z)}
+                            \Psi(A'\gamma)\right),\qquad
  A'=B/h^{3/2}.
 \]
 Only $\|\gamma\|\ll L^{2K}$ matter on determinant one within
 the support, so truncating to these gives an ambient smooth
 extension with derivatives bounded by fixed logarithmic powers.
 All bases of one line differ by right multiplication by
-$\mathrm{SL}_2(\Z)$, so they share the same argument $t$ of $b$.
-Their total weight is $tb(t)\le1$. It equals one if the
+$\mathrm{SL}_2(\Z)$, so they share the same argument $t$ of $b_*$.
+Their total weight is $tb_*(t)\le1$. It equals one if the
 shortest vector has length $\ge h^{3/2} L^{-K/2}$. Indeed,
 in the normalized lattice of covolume one a shortest vector has
 length $\lambda\ll1$. Complete it to a positive basis and shear the
 second vector to give it parallel component at most $\lambda/2$
 in absolute value. Its perpendicular component has length
-$1/\lambda\le L^{K/2}$, so this basis lies where $\rho=1$.
+$1/\lambda\le L^{K/2}$, so this basis lies where $\Psi=1$.
 There are $\ll h^3 L^{-K}$ exceptional lines.
 Indeed a nonzero short vector $v$ belongs to at most $2g$ lines,
 where $g=(h^3,v_1,v_2)$. At $p^3$ a vector of exact content
@@ -4026,12 +4415,12 @@ weight deficit affects $O(VY L^{-K})$ edges. By Cauchy its
 cost is $\ll VY L^{-K/2+O(1)}$.
 
 \paragraph{Using the same rank approximation in each basis.}
-Substitute $z=Bu$, $w=Bv$ in vector coordinates. The preimages
+Substitute $z=Bu$, $\mathsf D w=Bv$ in vector coordinates. The preimages
 are primitive and in the stated annuli by the bounds for
 $A'$ and its inverse. Their determinant is $s^3$.
 Conversely, $[u,v]=s^3$ with $s\in\mathcal S_h$ gives
 $[Bu,Bv]=(hs)^3$. Output primitivity is enforced by the zero
-extensions of $E$ and $G$. Thus the reduced graph, including
+extensions of $E$ and of the weight assigning $G(w)$ to $\mathsf D w$. Thus the reduced graph, including
 the choice of edges to delete, may be fixed once per $h$ before
 the basis is chosen.
 The total basis weight per dyadic group is $O(H^4)$ by the line
@@ -4044,7 +4433,7 @@ is $\ll VY L^{-J/2+O(1)}$. This step precedes real separation.
 
 Separate $W$ in $u/\sqrt{N'},v/\sqrt{M'}$ by a smooth periodic
 Fourier expansion on a common enclosing box of size $O(L^{2K+3})$
-with cutoff one on the annuli. The argument of $W$ is a bilinear
+with cutoff one on the annuli. The argument $\xi(Bu,\mathsf D^{-1}Bv)/V$ of $W$ is a bilinear
 form with coefficients $O(L^{2K})$ in these variables.
 Integration by parts, for instance six times in the largest
 frequency, gives summable uniform coefficient bounds with sum
@@ -4056,7 +4445,7 @@ We may thus estimate the absolute bilinear form for each basis
 and frequency, and sum with weights $c(A')M_\nu$.
 
 At fixed frequency the separated phases multiply the vectors
-$u\mapsto E(Bu)$ and $v\mapsto G(Bv)$ by numbers of modulus one.
+$u\mapsto E(Bu)$ and $v\mapsto G(\mathsf D^{-1}Bv)$ (zero off integral preimages) by numbers of modulus one.
 The weighted sum over $h,B$ of squared left input norms is
 $\ll HN L^{O(1)}$, since a primitive $z$ belongs to one line
 per $h$. Each right input norm is $\ll\sqrt{M'} L^{O(K+1)}$
@@ -4096,39 +4485,41 @@ Fourier costs and dyadic grouping. This proves \eqref{eq:10:1} once $K$
 and then $J$ were chosen large enough in terms of $A$.
 
 \subsection{Calculation of the replacement}
-Write
+Recombine the residue tests and sum over the ideal representatives.
+For the given smooth lists write
 \[
- \mathcal A=4^{1-m-m'}\sum_{z,w} F(z)G(w)W(\Re(zw)/V)
-              \sum_{y\in\mathcal Y}\ind_{\Im(zw)=y^3}.
+ \mathcal A=\frac1{u_{\mathcal O}}\sum_{\ideal{a}}
+ \sum_{z,w} F_{\ideal{a}}(z)G_{\ideal{b}}(w)
+ W(\xi(z,w)/V)\ind_{\xi(z,w)\equiv r_0\bmod P}
+ \sum_{y\in\mathcal Y}\ind_{\eta(z,w)=y^3}.
 \]
-The leading power of four accounts for the choices of Gaussian
-units, as explained below. By \eqref{eq:10:1} we may replace $F$ by $F_0$
-at cost $O(VY L^{-A})$.
+The divisor $u_{\mathcal O}$ accounts for the choices of a generator,
+as verified below. By \eqref{eq:10:1} replace $F_{\ideal{a}}$ by
+$F_{0,\ideal{a}}$ with error $O(VY L^{-A})$.
 
-Drop primitivity in $F_0$, keeping odd norm and the same
-formula for $J_R$ at nonprimitive points. Any new $z$ has
-a rational prime dividing both components of $zw$, thus dividing
-$x,y$. The earlier moment estimate handles these errors.
-For each fixed $y$ and each $w$ with $G(w)\ne0$, the line
-$\Im(zw)=y^3$ has integral solutions since $w$ is primitive.
-In the parameter $x=\Re(zw)$ their spacing is $t=\Nm w$, since
-the homogeneous step in $z$ is $\bar w$. Also
-$\Nm z=(x^2+y^6)/t$. For a term $d\le R$ of $J_R$,
-$t$ is a unit modulo $2d$ since every prime of $t$ exceeds $R$. Split the line by $x\bmod 2d$.
-On each progression replace the sum of the smooth factor by
-the integral against $dx/(2\cdot d\cdot t)$. Its smooth factor is
+Drop primitivity in the model, keeping the condition at $P$.
+Any new $z$ lies in $p\ideal{a}$ for some rational prime $p$.
+Thus $zw\in p\ideal{i}$, so $p$ divides $x,y$ and the earlier
+moment estimate applies. For fixed $y,w$ in the sum,
+Lemma~\ref{lem:pairing} gives a progression in $x$ of spacing
+$t=n_{\ideal{b}}(w)$. Here $n_{\ideal{a}}(z)=(ax^2+by^6)/t$.
+In a term $d\le R$ of $J_R$, the integer $t$ is prime to $Pd$
+since every prime of $t$ exceeds $R$ and is prime to $P$.
+Split by $x\bmod Pd$. The condition at $P$ on $z$ holds
+automatically for $x\equiv r_0\bmod P$. On each progression
+replace the sum of the smooth factor
 \[
-             W(x/V)D_l((x^2+y^6)/t).
+             W(x/V)D_l((ax^2+by^6)/t)
 \]
-It has bounded derivatives in $x/V$ on fixed compact support.
-Poisson and integration by parts of order $j\ge2$ give per
-progression an error $O_j((2\cdot d\cdot t/V)^{j-1})$. Since
-$2\cdot d\cdot t/V\ll R\sqrt{M/N}\le X^{-.009999}$, summing these errors
-costs less than any prescribed inverse power by taking $j$
-large enough. The local coefficients have modulus at most one.
+by its integral against $dx/(P\cdot d\cdot t)$. The factor has bounded derivatives
+in $x/V$ on fixed compact support. Poisson summation with $j\ge2$
+integrations by parts gives error $O_j((P\cdot d\cdot t/V)^{j-1})$ per
+progression. Since $P\cdot d\cdot t/V\ll R\sqrt{M/N}\le X^{-.009999}$,
+the total error saves any prescribed power on taking $j$ large.
 
-Thus average over uniform $x\bmod 2d$. Odd norm requires even $x$,
-giving $1/2$. For each $p\mid d$, test divisibility of $x^2+y^6$.
+We must therefore average the local factors over uniform $x\bmod Pd$.
+The restriction at $P$ gives $1/P$. For $p\mid d$ test divisibility
+of $ax^2+by^6$.
 If $p\nmid y$ there are two roots for split $p$, none otherwise.
 The mean of the centered local term in $J_R$ is consequently
 $-2/(p(p-1))$ for split $p$, zero otherwise. If $p\mid y$ there
@@ -4138,42 +4529,34 @@ even in the truncated expansion. Indeed telescope in the primes
 of $y$ and bound absolutely using $\sum_{p\mid y}1/p\ll L^{1-C}$
 and convergence of $\prod_p(1+O(p^{-2}))$. The remaining
 expansion may be completed at cost $O(R^{-1/2})$ by weighting
-its absolute terms by $\sqrt d$. The resulting odd multiplier is
+its absolute terms by $\sqrt d$. The resulting multiplier is
 \[
-                 C_*=\prod_{p\equiv1(4)}(1-2/(p(p-1))).
+                 C_*=\prod_{p\ {\rm split}}(1-2/(p(p-1))).
 \]
 These uniform errors cost $\ll VB_0(L^{1-C}+R^{-1/2})$ in
-the count since $\sum_w G(w)/t\ll1$.
+the count since $\sum_w G_{\ideal{b}}(w)/t\ll1$.
 
 The remaining integrand in $w$ is radial with bounded scaled
-derivatives after extracting $V/M$. Remove the primitivity
-condition on $G$. Every restored tuple repeats a rational prime
-norm, so before rescaling there are $O(MX^{-.024+o(1)})$ such
-tuples by the count in Proposition~\ref{prop-principal-endpoint}.
-Replace the prime norm measures in $G$ by the prime number
-theorem modulo four and partial summation, to arbitrary logarithmic
-accuracy. There are eight generators including conjugates for
-each split prime, so this gives $4^{m'}D_r(t)\,dt$.
-The constant after the unit normalization is therefore
+derivatives after extracting $V/M$. By the radial estimate
+\eqref{eq:ray-radial} of Lemma~\ref{lem:ray-products}, each $\ideal{b}$ contributes the measure
+$(u_{\mathcal O}/h_{\mathcal O})D_r(t)\,dt$ to arbitrary logarithmic
+accuracy. Summing over all $h_{\mathcal O}$ classes cancels the
+unit divisor in $\mathcal A$. By the order class number formula
+\eqref{eq:order-class-number} and Section~\ref{sec:densities}, the resulting coefficient is
 \[
- 4^{1-m-m'}\frac{4^m}{\pi\delta_0}\cdot\frac{C_*}{2}
-       \cdot4^{m'}=\frac{2 C_*}{\pi\delta_0}=\frac S2 .
+ \frac{u_{\mathcal O} c_{\mathcal O}}{\pi h_{\mathcal O}\delta_0}
+          \frac{C_*}{P}=\frac SP .
 \]
-For the last equality use
-\[
- S=\frac{2}{L(1,\chi_{-4})}
-       \prod_{p>2}(1-p^{-2})^{-1}C_*=\pi C_* .
-\]
-The first identity follows prime by prime in increasing order,
-and the second uses $L(1,\chi_{-4})=\pi/4$ and
-$\zeta(2)=\pi^2/6$. We conclude that, for sufficiently large
+This identity is where the class number and the local factors
+at the conductor of the order enter the sieve normalization.
+We conclude that, for sufficiently large
 $C$ in terms of $A$,
 \begin{equation}
  \begin{aligned}
  \mathcal A
- &=\frac{S}{2}
+ &=\frac{S}{P}
  \sum_{y\in\mathcal Y}\int W(x/V)
-     \left(\int D_l((x^2+y^6)/t)D_r(t)\frac{dt}{t}\right)dx\\
+     \left(\int D_l((ax^2+by^6)/t)D_r(t)\frac{dt}{t}\right)dx\\
  &\qquad +O(VY L^{-A}).
  \end{aligned}\label{eq:10:3}
 \end{equation}
@@ -4182,20 +4565,23 @@ $C$ in terms of $A$,
 \begin{proof}[Conclusion of the proof of Proposition~\ref{prop-cubic-replacement}]
 We use the passage from smooth boxes to affine regions of
 \cite[Proposition~4.2]{Tseng}, giving the details for the
-Gaussian weights. Here the total product in the model integral
-is the norm $x^2+y^6$. We bound the boundary contribution
+ideal weights. Here the total product in the model integral
+is the norm $ax^2+by^6$. We bound the boundary contribution
 uniformly in this norm.
 
 Take the original sieve sum on a prescribed ordered region.
-For each representation in that sum $x+i y^3$ has squarefree
-odd norm and uses exactly one prime ideal above each rational
-prime factor. With the factors assigned to their specified
-positions, there are four choices of generator per position,
-and the product fixes one unit. Thus there are exactly
-$4^{m+m'-1}$ ordered lifts by Gaussian unique factorization.
-Conversely a lift there gives a valid representation since the
-squarefree norm forces primitivity of $zw$, and odd norm and odd
-$y$ force even $x$. In particular $(x,y)=1$.
+For each representation let $\alpha=ax+\theta y^3$.
+The integral ideal $(\alpha)/\ideal{i}$ has squarefree norm
+prime to $P$. Its factorization assigns one prime ideal to each
+position. Let $\ideal{l},\ideal{r}$ denote the long and short
+products of these ideals. Exactly one representative $\ideal{a}$
+makes $\ideal{a}\ideal{l}$ principal. Each of its
+$u_{\mathcal O}$ generators $z$ determines $w=\alpha/z$, with
+$(w)=\ideal{b}\ideal{r}$. Both columns are primitive by
+squarefreeness. Conversely, any such lift with the indicated
+ordering and distinct prime norms gives a representation, since
+squarefreeness forces $(x,y)=1$. This proves the multiplicity
+used above.
 
 Use a smooth nonnegative dyadic partition of unity in each norm,
 and form the product partition on the \emph{labelled} positions.
@@ -4237,7 +4623,7 @@ boundary contributions in the main terms alone.
 The inner integral in \eqref{eq:10:3} is the full multiplicative convolution.
 Change variables to $t_i=\log_X n_i$ in all but the last
 factor, determining the last exponent by
-$\sum_i t_i=\log_X(x^2+y^6)=1+O(1/L)$. Its density is
+$\sum_i t_i=\log_X(ax^2+by^6)=1+O(1/L)$. Its density is
 $1/(L\prod_i t_i)$ times the partition weights. Thus the
 boundary boxes contribute $o(M_0)$, since the nonconstant
 affine boundaries are null on the simplex, all exponents stay
@@ -4273,10 +4659,10 @@ There is no assertion of arbitrarily large logarithmic savings in
 the roughness errors with one fixed $C$.
 \end{proof}
 
-\section{A free Gaussian factor}\label{sec:free}
+\section{A free ideal factor}\label{sec:free}
 
-Suppose one factor in a Gaussian convolution is constrained only
-by its norm. When this factor is sufficiently long, the scalar
+Suppose one factor in an ideal convolution is weighted only
+through its norm. When this factor is sufficiently long, the scalar
 test follows by comparing two bases at a time. The key distinction
 is between their kernels modulo primes dividing the conductor.
 Different kernels at a single such prime force the complete
@@ -4293,24 +4679,47 @@ and its inverse have norm at most $L^K$. Fix a nonprincipal
 multiplicative character $\psi_h$ modulo $h$, with conductor $f>1$.
 The coordinate of $Bu$ along the chosen line generator is denoted by
 $\ell_B(u)$, a linear form modulo $h$. Characters are zero off
-units. The norm of a Gaussian integer $d$ is $\Nm d=|d|^2$.
+units.
 
-\begin{theorem}[Cancellation from a free Gaussian factor]\label{thm:free-gaussian}
+Fix an invertible fractional ideal $A$ of $\mathcal O$ with
+a fixed lattice basis, of either orientation. We identify columns
+with elements of $A$ in this basis. The positive definite form
+$n_A(z)=|z|^2/N(A)$ is comparable to squared coordinate length.
+Write $I_A(z)=(z)A^{-1}$ for nonzero $z\in A$. It is integral of norm
+$n_A(z)$. Below, ideal divisors $d$ are integral with norm
+prime to $P$, and
+\[
+          d\mid I_A(z) \quad\Longleftrightarrow\quad z\in Ad .
+\]
+There are at most $\tau(n_A(z))^2$ such divisors even when
+$(n_A(z),P)>1$. Indeed, outside $P$ there are at most two prime
+ideals over each rational prime and factorization there is unique.
+The norm of each divisor divides $n_A(z)$ by invertibility.
+For $(t,P)=1$ the number of elements of normalized norm $t$ is
+at most $u_{\mathcal O}\tau(t)$, by counting ideals of norm $t$
+and then generators. There are $O(D)$ ideals of norm $\le D$
+prime to $P$. To see this, choose a fixed invertible representative
+$U$ of each ideal class. When $Ud$ is principal it has a generator
+$n\in U$ with $n_U(n)=N(d)$, and each of these finitely many
+fixed lattices contributes $O(D)$ possible generators.
+
+\begin{theorem}[Cancellation from a free ideal factor]\label{thm:free-ideal}
 Fix $\delta>\eta>0$ and assume
 \[
        1\le D\le \sqrt N X^{-\delta},\qquad h^{3/2}\le X^{\delta-\eta}.
 \]
-On primitive $z$ with $|z|\asymp\sqrt N$ consider
+On primitive $z$ with $n_A(z)\asymp N$ consider
 \[
- F(z)=\sum_{\substack{d\mid z\ {\rm in}\ \Z[i]\\0<\Nm d\le D}}
+ F(z)=\sum_{\substack{d\mid I_A(z)\\ N(d)\le D,\ (N(d),P)=1}}
           c_d W_d(z).
 \]
-Here $|c_d|\le L^J\tau(\Nm d)^J$ for some fixed $J>0$.
-Write $W_d(z)=P_d(z)w_d(\Nm z)$, where $P_d$ has modulus
+Here $|c_d|\le L^J\tau(N(d))^J$ for some fixed $J>0$.
+Write $W_d(z)=P_d(z)w_d(n_A(z))$, where $P_d$ has modulus
 at most one and period $r_d\le L^J$ in both coordinates.
-This includes a restriction to odd norm. The radial factor
-$w_d$ vanishes outside the annulus and has supremum norm and
-total variation at most $L^J$. Take $C>J+1$. Extend $F$ by
+Require $P_d$ to vanish unless $(n_A(z),P)=1$. Any further
+bounded restriction modulo $PA$ can be included. The radial
+factor $w_d$ vanishes outside the annulus and has supremum norm
+and total variation at most $L^J$. Take $C>J+1$. Extend $F$ by
 zero off primitive vectors. Then for every $|b_h|\le1$,
 \begin{equation}
  \begin{aligned}
@@ -4322,55 +4731,39 @@ zero off primitive vectors. Then for every $|b_h|\le1$,
  \end{aligned}\label{eq:11:1}
 \end{equation}
 The logarithmic exponent is independent of $C$. Since $f>L^C$
-and $\sum_{p\mid h}p^{-1}\ll L^{1-C}$, for every fixed $A>0$
-this gives $\mathcal S(A,K)$ on nonprincipal indices by taking
+and $\sum_{p\mid h}p^{-1}\ll L^{1-C}$, for every fixed $T>0$
+this gives $\mathcal S(T,K)$ on nonprincipal indices by taking
 $C$ sufficiently large and summing over $h\asymp H$.
 \end{theorem}
-
-\paragraph{Scope.}
-In a product convolution, let one Gaussian variable $w$ range
-freely with a sharp or smooth dyadic norm cutoff, optionally weighted
-by $\log\Nm w$. For $\Nm w\gg\sqrt N X^\delta$, the remaining
-variables have product $d$ of norm $\ll\sqrt N X^{-\delta}$.
-Fixed constants can be absorbed by slightly shrinking the margin.
-If their individual coefficients are bounded by fixed powers of
-$L$ and the norm divisor function, their product convolution
-satisfies the stated bound by unique factorization. Indeed a
-nonzero Gaussian integer $z$ has at most $4\tau(\Nm z)^2$
-Gaussian divisors, by considering the at most two Gaussian primes
-above each rational prime. This also bounds the choices of each
-factor separately. Restrictions involving only these other
-variables may be imposed before aggregation. The free norm weight
-is evaluated at $\Nm w=\Nm z/\Nm d$ and fits the variation bound,
-also with further smooth norm weights or dyadic cutoffs on $z$.
-The argument applies equally after conjugating every factor.
 
 \begin{proof}
 The absolute sum defining $F$, also without primitivity or after
 restricting the divisors, is bounded for nonzero $z$ by
-$L^{O(1)}\tau(\Nm z)^{O(1)}$. Consequently each fixed absolute
+$L^{O(1)}\tau(n_A(z))^{O(1)}$. Consequently each fixed absolute
 moment on the whole annulus sums to $O(NL^{O(1)})$. This follows
-from $r_2(n)\le4\tau(n)$ and the ordinary fixed divisor moment
-bound. Indeed $\sum_{n\le T}\tau(n)^j/n$ is bounded by the
-product over $p\le T$ of $1+2^j/p+O_j(p^{-2})$, which is
+from the representation bound above on the support and the
+ordinary fixed divisor moment bound. Indeed
+$\sum_{t\le T}\tau(t)^j/t$ is bounded by the product over
+$p\le T$ of $1+2^j/p+O_j(p^{-2})$, which is
 $O_j((\log(2T))^{2^j})$ by Mertens' theorem.
 
 \paragraph{Removal of exceptional lines.}
 For every $p\mid h$ at most $2p$ classes modulo $p$ have norm
-zero. Each has $O(N/p^2)$ points in the annulus since
+zero, since $p\nmid P$ and the form is nonsingular there.
+Each has $O(N/p^2)$ points in the annulus since
 $p\le h\le X^{2\delta/3}\le N^{1/3}$. A primitive $z$
 occurs in at most one basis for this $h$. Hence the exceptional
-$z$ with $(\Nm z,h)>1$ contribute at most the first term of
+$z$ with $(n_A(z),h)>1$ contribute at most the first term of
 \eqref{eq:11:1} by Cauchy's inequality. For unit scalar multiples of the
 line generator this coprimality test depends only on the line.
 We can therefore remove all exceptional bases.
-On retained ones restrict the divisor sum to $(\Nm d,h)=1$,
+On retained ones restrict the divisor sum to $(N(d),h)=1$,
 which leaves its value unchanged on the support of the character.
 
 For $u\in\Z^2\setminus\{0\}$ define the row
 \[
  v_B(u)=\psi_h(\ell_B(u))
-       \sum_{\substack{d\mid Bu,\ 0<\Nm d\le D\\(\Nm d,h)=1}}
+       \sum_{\substack{d\mid I_A(Bu),\ N(d)\le D\\(N(d),Ph)=1}}
                         c_d W_d(Bu).
 \]
 This row uses no primitivity restriction. On primitive $u$ it gives
@@ -4407,19 +4800,18 @@ For a nonmatching pair we prove
                      |\langle v_B,v_E\rangle|
                           \ll (N/h) X^{-\eta+o(1)}.\label{eq:11:3}
 \end{equation}
-Expand both rows. A pair of Gaussian divisors $d,e$ specifies
+Expand both rows. A pair of ideal divisors $d,e$ specifies
 the full rank lattice
 \[
-              \Lambda=\{u:d\mid Bu,\ e\mid Eu\}
+              \Lambda=\{u:Bu\in Ad,\ Eu\in Ae\}
 \]
 of finite index prime to $h$, since it contains
-$(\Nm d)(\Nm e)\Z^2$. Write $\mu$ for its shortest nonzero
-length. Split into classes modulo $m=h r_d r_e$ (including the
-parity modulus in the indicated periodic factors if used).
+$N(d)N(e)\Z^2$. Write $\mu$ for its shortest nonzero
+length. Split into classes modulo $m=h r_d r_e$.
 On such classes the periodic and character weights are constant.
 
 For any residue class attained by $\Lambda$ modulo $m$, sum
-$w_d(\Nm Bu)\overline{w_e(\Nm Eu)}$ over its nonzero vectors
+$w_d(n_A(Bu))\overline{w_e(n_A(Eu))}$ over its nonzero vectors
 in $\Lambda$. The answer is the planar integral of the same
 function divided by $[\Z^2:\Lambda\cap m\Z^2]$, with error
 \begin{equation}
@@ -4446,7 +4838,7 @@ The main terms cancel separately for every $d,e$. In fact among
 the attained classes, for every prescribed attainable residue
 modulo $r_d r_e$ all residues modulo $h$ occur once as classes
 modulo $m$. This follows by translating by multiples of
-$r_d r_e(\Nm d)(\Nm e)$, a unit modulo $h$. At some $p\mid f$
+$r_d r_e N(d)N(e)$, a unit modulo $h$. At some $p\mid f$
 the two kernels differ. Hence the two scalar forms at that
 prime are independent. Writing $\psi_p$ for the nonprincipal
 local component, the corresponding complete sum is
@@ -4469,7 +4861,8 @@ There are $O(D^2)$ such pairs of divisors. Moreover
 \]
 Indeed at most $T^2 X^{o(1)}$ pairs for $1\le T\le D$ have
 $\mu\le T$, by assigning a nonzero integer vector $u$ of length
-at most $T$ and counting the Gaussian divisors of $Bu$ and $Eu$.
+at most $T$ and counting the ideal divisors of $I_A(Bu)$ and $I_A(Eu)$
+away from $P$.
 Both vectors are nonzero and of polynomial size, so the elementary
 bound $\tau(n)\ll_\epsilon n^\epsilon$ for each $\epsilon>0$
 applies. Sum dyadically up to $D$. For $\mu>D$ the contribution
@@ -4500,7 +4893,7 @@ $O((N/h)L^{O(1)})$. This gives \eqref{eq:11:1}.
 
 The exclusion of three narrow bands in the sieve has a specific
 purpose. After decomposing each prime weight, we need either a
-long free variable for Theorem~\ref{thm:free-gaussian} or a
+long free variable for Theorem~\ref{thm:free-ideal} or a
 variable short enough to move across the determinant in
 Section~\ref{sec:transfer}. If neither variable exists,
 the total norm must be carried almost entirely by two factors
@@ -4509,14 +4902,21 @@ these factors back to the original primes rules out both cases.
 
 \subsection{The model and the two types of convolution}
 
-Let $L=\log X$, $X^{.51}\le N\le X^{.58}$. Use the long Gaussian
-product weight $F$ of Section~\ref{sec:model}. There are
-$2\le m\le40$ ordered factors, with rational prime norm scales
-$P_i\ge X^{.024}$, $\prod_i P_i\asymp N$. Each has a smooth
-weight $g_i(\Nm\pi_i/P_i)$ of fixed compact support in
-$(0,\infty)$ and uniformly bounded derivatives. Associates are
-included and $\Nm z=|z|^2$. The final weight is supported on
-primitive odd-norm $z$. By Section~\ref{sec:bands} we can use
+Let $L=\log X$, $X^{.51}\le N\le X^{.58}$. For any fixed
+$\rho:A/PA\to\mathbb C$, $|\rho|\le1$, write
+\[
+ F=\rho F_A,\qquad F_0=\rho F_{0,A}
+\]
+using the long list of Section~\ref{sec:model}. Thus $F_A(z)$
+counts ordered factorizations of $I_A(z)$ into $2\le m\le40$
+prime ideals of rational prime norm away from $P$, with each
+tuple counted once at each $z$. The scales $P_i\ge X^{.024}$
+satisfy $\prod_i P_i\asymp N$. An ideal $\ideal{p}$ in
+position $i$ has smooth weight $g_i(N(\ideal{p})/P_i)$ with
+fixed compact support in $(0,\infty)$ in the scaled variable
+and uniformly bounded derivatives. Both outputs are supported
+on primitive $z$ with $(n_A(z),P)=1$, called admissible below.
+By Section~\ref{sec:bands} we can use
 only lists for which
 \begin{equation}
     \big|\log_N P_i-\alpha\big|\ge\omega
@@ -4543,35 +4943,40 @@ as in Section~\ref{sec:model}. Put
 On primitive vectors every summand of $J_R$ containing an
 inert prime vanishes. Expand the split factors as
 \[
-  (\beta_p^{-1}-1)-\beta_p^{-1}\ind_{p\mid\Nm z}.
+  (\beta_p^{-1}-1)-\beta_p^{-1}\ind_{p\mid n_A(z)}.
 \]
-For squarefree split $e$, on primitive $z$ the test $e\mid\Nm z$
-is the sum of $\ind_{n\mid z}$ over a single generator per ideal
-of norm $e$, all primitive. Indeed for each $p\mid e$ at most
-one of the two primes over $p$ can divide $z$. Writing
-$\mathcal D$ for the squarefree positive integers supported on
-split primes, including $1$, we obtain
+Let $\mathcal D$ consist of squarefree positive integers supported
+on split primes outside $P$, including $1$. For $e\in\mathcal D$
+and primitive $z$ the test $e\mid n_A(z)$ is the sum of
+$\ind_{z\in Ad}$ over ideals $d$ of norm $e$. Indeed for each
+$p\mid e$ both primes over $p$ dividing $I_A(z)$ would give
+$z\in pA$. Hence
 \[
  \begin{aligned}
  J_R(z)&=\sum_{\substack{e\in\mathcal D\\e\le R}}
-        c_e \sum_{n\ {\rm chosen},\ \Nm n=e}\ind_{n\mid z},\\
+        c_e \sum_{N(d)=e}\ind_{z\in Ad},\\
  c_e&=\prod_{p\mid e}(-\beta_p^{-1})
       \sum_{\substack{t\in\mathcal D,\ t\le R/e\\(t,e)=1}}
            \prod_{p\mid t}\frac{2}{p-1}.
  \end{aligned}
 \]
 Thus $|c_e|\le\prod_{p\le R,\,p\ {\rm split}}(1+2/(p-1))^2
-\ll L^{O(1)}$ by Mertens' theorem. Apart from the parity test,
-the remaining multiplier in $F_0$ is the radial weight
-$4^mD_l(\Nm z)/(\pi\delta_0)$ of bounded variation by
-Section~\ref{sec:model}. When $h^{3/2}\le X^{\delta/2}$
-we can apply Theorem~\ref{thm:free-gaussian} with margins
+\ll L^{O(1)}$ by Mertens' theorem. Besides $J_R$ and the
+periodic factor $\rho(z)\ind_{(n_A(z),P)=1}$, the remaining
+multiplier in $F_0$ is the radial weight
+\[
+ \frac{u_{\mathcal O} c_{\mathcal O}}{h_{\mathcal O}\pi\delta_0}
+          D_l(n_A(z)),
+\]
+of bounded variation by Section~\ref{sec:model}.
+When $h^{3/2}\le X^{\delta/2}$
+we can apply Theorem~\ref{thm:free-ideal} with margins
 $3\delta/4$ and $\delta/4$, since the divisor norm bound
 $R=X^{.000001}$ is below $\sqrt N X^{-3\delta/4}$. This gives
 $\mathcal S[F_0]\ll HN L^{-J}$ for any fixed $J$ upon choosing
 $C$ sufficiently large.
 
-\begin{theorem}[Decomposition of the long product]\label{thm:gaussian-decomposition}
+\begin{theorem}[Decomposition of the long product]\label{thm:ideal-decomposition}
 Under \eqref{eq:12:1}, for every fixed $J>0$ there is a decomposition
 \[
  \begin{gathered}
@@ -4581,29 +4986,31 @@ Under \eqref{eq:12:1}, for every fixed $J>0$ there is a decomposition
  \end{gathered}
 \]
 for a finite complex measure $\nu$ and a fixed $B_J$. Each
-$G=G_\lambda$ is independent of $h$. On all primitive odd-norm
-$z$ it has the form
+$G=G_\lambda$ is independent of $h$. On admissible $z$
+it has the form
 \begin{equation}
-          G(z)=\sum_{n r=z} a(n)b(r),\qquad
-       \Nm n\asymp D,\qquad \Nm r\asymp N/D.\label{eq:12:2}
+ G(z)=\rho_*(z)\sum_{\substack{n\in U,\ r\in V\\ nr=z}} a(n)b(r),
+ \qquad n_U(n)\asymp D,\quad n_V(r)\asymp N/D .\label{eq:12:2}
 \end{equation}
-The displayed factors are Gaussian integers, and the primitive
-and odd-norm restrictions are imposed on the output, with zero
-extension. In particular $|z|\asymp\sqrt N$ on the support.
-There are two cases. In both, $b$ is bounded by
-$L^{O(1)}\tau(\Nm r)^{O(1)}$ for fixed exponents independent
+Here $U$ belongs to a fixed system of invertible class
+representatives and $V=AU^{-1}$. The coefficients vanish unless
+both normalized norms are prime to $P$. Extend $G$ by zero
+outside the admissible set. In particular $n_A(z)\asymp N$
+on its support. In both cases below, $b$ is bounded by
+$L^{O(1)}\tau(n_V(r))^{O(1)}$ with fixed exponents independent
 of $J$, the choice of $H$ and the roughness exponent $C$.
 \begin{enumerate}
-\item A free factor has $D>\sqrt N X^\delta$, with $a$ a
-smooth function of $\Nm n/D$ of polylogarithmic sup norm and
+\item A free factor has $D>\sqrt N X^\delta$ and $\rho_*=\rho$.
+On arguments of normalized norm prime to $P$, $a$ is a smooth
+function of $n_U(n)/D$ of polylogarithmic supremum norm and
 total variation, with fixed exponents independent of $J$.
-\item A shorter factor satisfies
+\item A shorter factor has $\rho_*=1$ and satisfies
 \[
        X^{\sigma/2}\le D\le N^{1/3-\delta},\qquad
-       |a|\le1,\qquad \Nm n\ \text{odd and squarefree}.
+       |a|\le1,\qquad n_U(n)\ \text{squarefree on the support}.
 \]
-In particular $n$ is primitive. Here one may restrict $b$
-separately to primitive odd-norm arguments as well.
+Both factors are restricted separately to primitive arguments
+in their respective lattices.
 \end{enumerate}
 Each individual weight has fourth moment $\ll NL^{C_0}$ for
 a fixed $C_0$ independent of all requested accuracies. Neither
@@ -4622,42 +5029,41 @@ allows arbitrary phases and subcollections of indices. Hence
  \mathcal S[F]\ll HN L^{-J}+L^{B_J}\sup_\lambda\mathcal S[G_\lambda].
 \]
 When $h^{3/2}\le X^{\delta/2}$ the free factors admit any required
-saving for $C$ sufficiently large by Theorem~\ref{thm:free-gaussian}
-with the same margins as for the model. Indeed the complementary
-divisor $r$ has norm $\ll\sqrt N X^{-\delta}$ and the argument
-of the free weight is $\Nm z/(\Nm r\, D)$. We may insert a fixed
+saving for $C$ sufficiently large by Theorem~\ref{thm:free-ideal}
+with the same margins as for the model. Indeed group $r$ by the complementary
+ideal $d=I_V(r)$, of norm $\ll\sqrt N X^{-\delta}$. For a
+given $r$, $z/r$ belongs to $U$ exactly when $z\in Ad$, and
+the free weight is evaluated at $n_A(z)/(N(d)D)$. Summing $b$
+over the $u_{\mathcal O}$ choices of $r$ for a represented $d$
+preserves the coefficient bound. The admissible norm condition
+and $\rho$ are periodic modulo $PA$. We may insert a fixed
 annulus cutoff containing all products. Thus only the second type
 requires the powered estimate of Section~\ref{sec:descent}.
 
 \subsection{Decomposition of the prime weights}
-\begin{proof}[Proof of Theorem~\ref{thm:gaussian-decomposition}]
-Every Gaussian divisor of a primitive Gaussian integer of
-odd norm has the same two properties. Moreover the
-number of Gaussian divisors of a nonzero $z$, including units,
-is at most $4\tau(\Nm z)^2$. The latter follows by unique
-factorization, considering at most two prime ideals over each
-rational prime. In particular convolutions of boundedly many
-divisor bounded coefficients are divisor bounded, and all
-fixed moments over a disc of norm $O(N)$ cost $NL^{O(1)}$
-by $r_2(t)\le4\tau(t)$ and ordinary divisor moments. All
-multiplicity bounds below can use these estimates.
+\begin{proof}[Proof of Theorem~\ref{thm:ideal-decomposition}]
+We work throughout in the monoid of integral ideals with norm
+prime to $P$. The count of divisors and the moment argument in
+Section~\ref{sec:free} show that convolutions of boundedly many
+divisor bounded ideal coefficients remain divisor bounded, with
+all fixed absolute moments on admissible $z$ of $n_A(z)\ll N$
+costing $NL^{O(1)}$.
 
-\paragraph{Replacing prime elements.}
-Use convolution over nonzero integral Gaussian ideals. Write
-$\Lambda(\mathcal P^a)=\log\Nm\mathcal P$ for prime ideals
-$\mathcal P$ and $a\ge1$, setting $\Lambda=0$ elsewhere.
-On a single generator $s$ at scale $P_i$
-replace the prime test by
+\paragraph{Replacing prime ideals.}
+Write $\Lambda(\ideal{p}^j)=\log N(\ideal{p})$ for prime
+ideals $\ideal{p}$ and $j\ge1$, setting $\Lambda=0$ elsewhere.
+At scale $P_i$ replace the weighted prime test on an ideal $s$ by
 \[
-          g_i(\Nm s/P_i)\,\Lambda((s))/\log\Nm s .
+          g_i(N(s)/P_i)\,\Lambda(s)/\log N(s)
 \]
-The discrepancies are proper powers of prime ideals or inert
-prime ideals of squared rational norm. Ramification at two
-does not enter. There are $O(P_i^{1/2+o(1)})$ exceptional
-generators by counting primes and exponents. On taking products
-the total $\ell^1$ cost is thus $O(N X^{-.012+o(1)})$ by a
-union bound and disc counts in the other factors. This error
-can be included in $R_J$.
+on the support, with value zero elsewhere. Discrepancies occur
+only on proper powers of prime ideals or inert primes of squared
+rational norm. There are $O(P_i^{1/2+o(1)})$ such ideals by
+counting primes and exponents. Each product tuple contributes
+at most $u_{\mathcal O}$ possible outputs, since multiplying the
+product by $A$ must give $(z)$. The total $\ell^1$ cost is
+$O(N X^{-.012+o(1)})$ by a union bound and the linear count of
+ideals in the other factors. This error can be included in $R_J$.
 
 \paragraph{Ideal identity.}
 For each $i$ take $Z_i=(c_i P_i)^{1/4}$ with $c_i$ fixed
@@ -4668,18 +5074,16 @@ for rational integers \cite[Lemma~1, (6)]{HBidentity}. On
 norms $\le c_i P_i$ it reads
 \begin{equation}
  \Lambda=\sum_{j=1}^4(-1)^{j-1}\binom4j
-           \mu_i^{*j}*1^{*(j-1)}*\log\Nm.\label{eq:12:4}
+           \mu_i^{*j}*1^{*(j-1)}*\log N.\label{eq:12:4}
 \end{equation}
-Here $1$ is the constant function and zeroth powers denote
+Here $\log N$ denotes the function $s\mapsto\log N(s)$ on ideals,
+$1$ is the constant function and zeroth powers denote
 the convolution identity $\varepsilon$. Indeed $\varepsilon-\mu_i*1$ vanishes on
 norms $\le Z_i$ by M\"obius inversion. Thus
 $(\varepsilon-\mu_i*1)^{*4}*\Lambda$ vanishes on norms $\le Z_i^4$.
-Expand and use $1*\Lambda=\log\Nm$. In a term of length
-$2j$ replace the ideal convolution evaluated on $(s)$ by
-the corresponding convolution over generators of product
-exactly $s$, times $4^{1-2j}$. Each ideal tuple has exactly
-$4^{2j-1}$ such choices. This convention can then be used
-inside the original ordered product including all associates.
+Expand and use $1*\Lambda=\log N$. We keep all the variables
+as ideals until we have separated the weights and chosen the
+two groups in \eqref{eq:12:2}.
 
 \paragraph{Separation.}
 Use a smooth nonnegative dyadic partition of unity on norms
@@ -4691,7 +5095,7 @@ scales. Keep only blocks meeting the original support, hence
                  \prod_l D_{i,l}\asymp P_i.
 \]
 There are $O(L^{320})$ choices, since there are at most
-$8m\le320$ variables. All resulting products $z$
+$8m\le320$ variables. All resulting outputs $z$
 are automatically in a fixed enlarged annulus even after the
 original radial functions are separated. The identity was
 applied before separation, so it need hold only on the original
@@ -4700,12 +5104,12 @@ support.
 For each $i$ set $\Phi_i(x)=g_i(e^x)/(\log P_i+x)$ on the
 support and zero elsewhere. Its Fourier transform decays faster
 than any fixed inverse power uniformly. Fourier inversion in
-$x=\log(\Nm s/P_i)$ separates the product weight. Explicitly,
+$x=\log(N(s)/P_i)$ separates the product weight. Explicitly,
 for $s=\prod_l s_l$ we have
 \[
  \begin{aligned}
  \Phi_i(x)&=\int_{\mathbb R}\widehat\Phi_i(t)
-   e(-t\log P_i)\prod_l e(t\log\Nm s_l)\,dt,\\
+   e(-t\log P_i)\prod_l e(t\log N(s_l))\,dt,\\
  \widehat\Phi_i(t)&=\int_{\mathbb R}\Phi_i(v)e(-tv)\,dv .
  \end{aligned}
 \]
@@ -4719,7 +5123,7 @@ Each retained integral has bounded coefficient absolute
 mass. Normalize the single log factor in each group by taking
 out $O(L)$, also absorbing fixed sup bounds of the dyadic
 cutoffs. Thus remaining individual coefficients have modulus
-at most one. A variable from $1$ or $\log\Nm$ has a free smooth
+at most one. A variable from $1$ or $\log N$ has a free smooth
 radial weight with total variation $O(L)$, since the retained
 Fourier variable is at most $L$. Only $\mu_i$ variables have
 the hard upper cutoff.
@@ -4732,7 +5136,7 @@ $O(L^{320+m})=O(L^{360})$. Each integrand is common to all $h$.
 If any $D_{i,l}>\sqrt N X^\delta$ use this variable as the
 free factor. It cannot be a M\"obius variable since those have
 scale at most $2Z_i\ll N^{1/4}$. Aggregate all other factors
-into $b$ in \eqref{eq:12:2}.
+into the complementary ideal.
 
 Otherwise at least one scale satisfies
 \begin{equation}
@@ -4753,23 +5157,28 @@ $4\delta$ of $1/2$. In the three-scale case each has its
 original exponent within $7\delta$ of $1/3$ or $2/3$.
 Both possibilities contradict \eqref{eq:12:1}.
 
-Choose one variable of scale \eqref{eq:12:5}, called $n_{\rm old}$, and
-aggregate all others. The resulting coefficients have the
-claimed bounds, but its norm may not yet be squarefree.
+Choose one variable of scale \eqref{eq:12:5}. Calling that ideal
+$s$ and aggregating the others into $t$, we have coefficients
+$a_{\rm old}(s)$ of modulus at most one and divisor bounded
+$b_{\rm old}(t)$, with $st=I_A(z)$. We still have to arrange
+that the short norm be squarefree.
 
 \paragraph{Removing the powerful part.}
-On primitive odd-norm outputs put
+On admissible outputs put
 \[
-        d=\prod_{p^j\parallel\Nm n_{\rm old},\,j\ge2}p^j .
+        d=\prod_{p^j\parallel N(s),\,j\ge2}p^j .
 \]
 We may discard $d>L^B$ at any prescribed logarithmic accuracy
 by choosing $B$ sufficiently large. To verify this, observe that
-the affected primitive $z$ have $d\mid\Nm z$ for some powerful
-$d>L^B$. Only odd split primes can occur, and at most one prime
-above each can divide $z$. Thus at most $2^{\omega(d)}$
-Gaussian ideal divisibility conditions of norm $d$ cover this
-test. Each contains $O(N/d)$ nonzero vectors in the disc by
-principality and scaling. Hence the affected set has size
+the affected $z$ have $d\mid n_A(z)$ for some powerful
+$d>L^B$. Only split primes outside $P$ can occur, and at most
+one prime above each can divide $I_A(z)$. Thus at most
+$2^{\omega(d)}$ ideals $\ideal{e}$ of norm $d$ are needed
+to cover this test by $z\in A\ideal{e}$. Each such lattice
+contains $O(N/d)$ nonzero vectors with $n_A(z)\ll N$. Indeed
+each nonzero vector has normalized norm at least $d$ by ideal
+divisibility, so this follows by disc packing.
+Hence the affected set has size
 \[
   \ll N\sum_{d>L^B,\ d\ {\rm powerful}}\frac{2^{\omega(d)}}d
   \ll N L^{-B/4},
@@ -4782,34 +5191,56 @@ By Cauchy's inequality and the divisor bounded multiplicities,
 the $\ell^1$ error is $\ll N L^{C_2-B/8}$ per separated piece, with $C_2$
 independent of $B$ and of the requested accuracy.
 
-For each remaining powerful part fix a generator $e$ of the
-unique ideal of norm $d$ dividing $(n_{\rm old})$, taking one
-generator per ideal by a fixed convention. This includes $1$
-for $d=1$. Write $n_{\rm old}=e n$, and transfer $e$ to the
-other factor, writing $r=e r_{\rm old}$. In this piece the new
-coefficients are
+For each remaining $d$ separate its ideal part $\ideal{e}$,
+the product of the full prime powers of $s$ over $d$. This
+ideal is unique for each $s$ and has norm $d$. With
+$\ideal{i}=s/\ideal{e}$ and $\ideal{j}=t\ideal{e}$, the new coefficients are
 \[
- a(n)=a_{\rm old}(e n)\ind_{\Nm n\ {\rm squarefree}}
-                              \ind_{(\Nm n,d)=1},\qquad
- b(r)=\ind_{e\mid r}\,b_{\rm old}(r/e) .
+ \begin{aligned}
+ a_1(\ideal{i})&=a_{\rm old}(\ideal{e}\ideal{i})
+       \ind_{N(\ideal{i})\ {\rm squarefree}}\ind_{(N(\ideal{i}),d)=1},\\
+ b_1(\ideal{j})&=\ind_{\ideal{e}\mid\ideal{j}}\, b_{\rm old}(\ideal{j}/\ideal{e}),
+ \end{aligned}
 \]
-Interpret the second expression as zero when not divisible, and
-restrict both factors to primitive arguments of odd norm.
-These conditions give exactly the required powerful part on
-the original primitive output restriction. Its uniqueness is
-why no associate or divisor multiplicity remains in this step.
-The new short norm scale is $D=D_{i,l}/d$, in the asserted
-range for every fixed $B$ at sufficiently large $X$. Both
-coefficient bounds persist with the same exponents by divisibility
-of norms. There are $O(L^B)$ possible generators by disc
-counting. The output restriction is kept throughout, including
-after transferring $e$.
+interpreting the second line as zero when not divisible.
+These constraints recover exactly the required powerful part,
+including the case $\ideal{e}=\mathcal O$. The new short norm
+scale is $D=D_{i,l}/d$, with $D_{i,l}$ the original scale of $s$. This lies in the asserted range for every fixed $B$
+at sufficiently large $X$. The same coefficient bounds persist
+by divisibility of norms. There are $O(L^B)$ choices of
+$\ideal{e}$ by the linear ideal count. Take $B>8(J+360+C_2)$,
+so the discarded parts fit in $R_J$ after integration.
 
-Take $B>8(J+360+C_2)$, so the discarded powerful parts also
-fit in $R_J$ after integration. Including the sum over $e$
-in the coefficient measure gives the asserted bound with
-$B_J=360+B$. The fourth moment estimate follows from the
-divisor majorants, whose exponents are independent of $B$.
+\paragraph{Returning to columns.}
+For either type of piece we now have a sum over $\ideal{i}\ideal{j}=I_A(z)$
+with independent ideal weights $a_1(\ideal{i}),b_1(\ideal{j})$, multiplied by
+$\rho(z)$. In the free case these are just the chosen radial
+weight and the convolution of its companions. Split according
+to the unique representative $U$ with $U\ideal{i}$ principal. Then
+$V\ideal{j}$ is principal as well, since $UV=A$ and $(U\ideal{i})(V\ideal{j})=(z)$.
+Each generator $n$ of $U\ideal{i}$ lies in $U$ and determines exactly
+one $r=z/n$ generating $V\ideal{j}$ in $V$. Conversely $nr=z$ with
+$n\in U,\ r\in V$ gives $\ideal{i}=I_U(n)$ and $\ideal{j}=I_V(r)$. Hence
+\eqref{eq:12:2} holds on this class, initially with $\rho_*=\rho$,
+on taking
+\[
+ a(n)=a_1(I_U(n)),\qquad
+ b(r)=u_{\mathcal O}^{-1} b_1(I_V(r)).
+\]
+Extend both coefficients by zero at zero and whenever the
+normalized norm shares a prime with $P$. The unit denominator accounts for all choices of generator.
+
+For the shorter factor, a nonprimitive input in either lattice
+would give $z\in pA$ for some prime $p$, so we may restrict both
+inputs to primitive vectors. Split the two inputs into residues
+modulo $PU,PV$ respectively. Their product determines $z\bmod PA$
+by bilinearity. Absorb the resulting value of $\rho$ into $b$ on each
+piece, giving $\rho_*=1$ as claimed.
+
+The class and residue splittings cost a fixed factor. Including the sum over
+$\ideal{e}$ gives the asserted measure bound with $B_J=360+B$.
+The fourth moment follows from the divisor majorants, whose
+exponents are independent of $B$.
 \end{proof}
 
 The order of this reduction matters. For requested scalar
@@ -4819,54 +5250,97 @@ accuracy, and then the required determinant estimate and
 roughness exponent. Applying the operator argument separately
 to each $G_\lambda$ avoids mixed determinant estimates.
 
-\section{Lattices from two Gaussian factors}\label{sec:lattices}
+\section{Lattices from two ideal factors}\label{sec:lattices}
 
-In Section~\ref{sec:transfer} we shall move a Gaussian
-divisor from one column of a determinant to the other. Squaring
-the resulting sum gives two descriptions of the same column.
-We show that these descriptions constrain the column to a
-lattice whose index agrees, up to powers of the logarithm,
-with the product of the two divisor norms. Moreover, outside
-a small exceptional set of pairs, each intermediate lattice
-in the construction has a shortest vector of length comparable
-to the square root of its index, again up to logarithmic factors.
-The intermediate lattices matter because character conductors
-can involve any subset of the primes in the index.
+Moving a factor from the first column of a determinant to the
+second can change the ideal containing the columns. We describe
+this change in integral coordinates, then study the lattices that
+arise on squaring the resulting sum. Character conductors may
+involve any subset of the primes in the lattice index, so we need
+a minimum bound for each intermediate lattice as well.
+
+\paragraph{Moving a factor.}
+Write $\mathbb K=\Q(\theta)$ for the field of the order.
+Fix invertible fractional $\mathcal O$-ideals $A,U$ and put
+$V=AU^{-1}$. Choose a positively oriented $\Z$-basis of
+each ideal. All are fixed in the
+estimates. For $z,w\in I$ their coordinate determinant is
+\[
+ [z,w]_I=\frac{\Im(\bar z w)}{\sqrt{ab}\,N(I)}.
+\]
+Primitivity means coprimality of the two coordinates. We use
+ordinary Euclidean length in coordinates, comparable with
+$\sqrt{n_I(z)}$, where $n_I(z)=|z|^2/N(I)$ uses complex modulus.
+In formulas mixing maps on ideals with integral matrices we
+use these basis identifications.
+
+For $0\ne n\in U$, multiplication by $n$ maps $V$ to $A$
+with determinant $r=n_U(n)$. Its adjugate is the integral map
+\[
+ T_n:A\longrightarrow V,\qquad T_n w=\frac{\bar n}{N(U)}w,
+ \qquad n_V(T_n w)=r\,n_A(w).
+\]
+Indeed multiplication by $n$ scales area by $|n|^2$ and the
+ratio of the two basis areas is $N(V)/N(A)=1/N(U)$. Its
+composite with $T_n$ in either order is $r$ times the identity.
+Integrality also follows from $\bar U/N(U)=U^{-1}$. Thus
+\[
+                  [nu,w]_A=[u,T_n w]_V .
+\]
+In particular the adjugate and determinant identities hold
+integrally even at primes where the order is nonmaximal.
+
+\paragraph{Multiplicity bounds.}
+For later use, in any fixed invertible ideal $I$ the number of
+elements of normalized norm $j\ge1$ is $\ll\tau(j)$. Also for
+$0\ne z\in I_1 I_2$ the number of decompositions $z=z_1 z_2$
+with $z_i\in I_i$ is $\ll\tau(n_{I_1 I_2}(z))^2$ for invertible
+$I_i$. Here and below no coprimality to $P$ is needed for these
+bounds. To see this, extend to the maximal order $\mathcal O_{\mathbb K}$.
+By Section~\ref{sec:order-facts}, extension preserves the norm
+of an invertible ideal. Consequently $z\in I\setminus\{0\}$ gives the
+integral ideal $z(I\mathcal O_{\mathbb K})^{-1}$ of norm $n_I(z)$, with
+at most $|\mathcal O_{\mathbb K}^\times|$ elements in any fibre. There are
+at most $\tau(j)$ integral ideals of norm $j$, by prime ideal
+factorization. The ideals attached to a decomposition multiply
+to the one attached to $z$, which has at most
+$\tau(n_{I_1 I_2}(z))^2$ ideal divisors by the same factorization.
+After fixing $z_1$ the other factor is determined. This proves
+both assertions, including for nonprincipal ideals.
 
 \subsection{The simultaneous lattice conditions}
-Identify $\Z[i]$ with integer two-vectors, write $\Nm z=|z|^2$,
-and use Euclidean length. Put $L=\log X$, $X^{.51}\le N\le X^{.58}$,
+Put $L=\log X$, $X^{.51}\le N\le X^{.58}$,
 \[
                  X^\sigma\le D\le N^{1/3-\delta}
 \]
 with $\sigma,\delta>0$ fixed. Fix a nonzero integer $d$ of
-polylogarithmic size and distinct inert primes $a,b\asymp A=L^J$
-both larger than $|d|$. Let $B,C$ be integral two-by-two matrices
-of determinants $a,b$, with entries bounded by a fixed power of $L$.
-The constants and powers in all initial logarithmic bounds are
-fixed before the exceptional-set accuracy below.
+polylogarithmic size and distinct primes
+$\ell,\ell'\asymp L^J$ inert in $\mathbb K$, prime to $P$
+and larger than $|d|$. Let $B,C$ be integral two-by-two matrices
+of determinants $\ell,\ell'$, with entries bounded by a fixed
+power of $L$. The constants and powers in all initial logarithmic
+bounds are fixed before the exceptional-set accuracy below.
 
-Let $n,m$ be primitive Gaussian integers with respective
-squarefree norms $r,s\asymp D$. For a positive $c\mid |d|$
-we are interested in primitive $y$ satisfying
+Let $n,m\in U$ have respective squarefree normalized norms
+$r,s\asymp D$ prime to $P$. For a positive $c\mid |d|$ we are
+interested in primitive $y\in\Z^2$ satisfying
 \begin{equation}
-              c y=B(\bar n w)=C(\bar m w')\label{eq:13:1}
+              c y=B(T_n w)=C(T_m w')\label{eq:13:1}
 \end{equation}
-for some Gaussian integers $w,w'$. We record necessary
-congruences only, so further restrictions may be imposed later.
-No coprimality of $rs$ with $d$ is required. Neither inert
-prime (a prime congruent to $3$ modulo $4$) divides either norm.
-Indeed divisibility of a sum of two squares by such a prime
-forces both coordinates to vanish there.
+for some $w,w'\in A$. We record necessary congruences only, so
+further restrictions may be imposed later. No coprimality of
+$rs$ with $d$ is required. Neither inert prime divides either
+norm, as ideal norms in the maximal order have even valuation
+there.
 
 Put
 \[
-                R=\prod_{\substack{p\mid abrs\\p\nmid d}}p .
+                R=\prod_{\substack{p\mid \ell\ell'rs\\p\nmid d}}p .
 \]
-At $a,b$ prescribe respectively the image line of $B,C$.
-At $p\mid r$, $p\nmid d$, prescribe the image of the multiplication
-map by $\bar n$ followed by $B$, modulo $p$. At $p\mid s$,
-$p\nmid d$, do the same for $\bar m,C$. These are lines
+At $\ell,\ell'$ prescribe respectively the image line of $B,C$.
+At $p\mid r$, $p\nmid d$, prescribe the image of
+$BT_n$ modulo $p$. At $p\mid s$, $p\nmid d$, do the same for
+$CT_m$. These are lines
 over the residue fields since each relevant map has determinant
 of exact valuation one. If two prescriptions at the same prime
 differ, no primitive $y$ satisfies \eqref{eq:13:1}. Otherwise call the pair
@@ -4912,13 +5386,13 @@ Chinese remainder theorem.
 \paragraph{Size of the common index.}
 Write
 \[
-           Q_B(z)=\Nm(\adj B\, z),\qquad
-           Q_C(z)=\Nm(\adj C\, z).
+           Q_B(z)=n_V(\adj B\, z),\qquad
+           Q_C(z)=n_V(\adj C\, z).
 \]
 These integral binary quadratics are positive definite with
 polylogarithmically bounded coefficients. For $p\mid r$, $p\nmid d$,
 a vector on its prescribed line satisfies $Q_B(z)=0\bmod p$
-by multiplicativity of Gaussian norm and $\adj B\,B=aI$.
+by $n_V(T_n w)=r n_A(w)$ and $\adj B\,B=\ell I$.
 The same holds with $s,C$. Hence any prime in $(r,s)$ outside
 $d$ divides the homogeneous resultant of $Q_B,Q_C$ for a
 compatible pair. Indeed two forms vanishing on the same projective
@@ -4932,65 +5406,64 @@ excludes any rational projective root.) Then
 \[
                T=(\adj C)(\adj B)^{-1}
 \]
-is a rational orientation-preserving similarity. Its determinant
-is the sum of the squares of the entries of its first column,
-since the other column is its positive quarter turn.
-But $\det T=b/a$ has odd valuation at both inert primes,
-whereas any nonzero rational sum of two squares has even valuation
-there, by clearing denominators and dividing out common factors.
+acts in the basis of $V$ as an orientation-preserving
+similarity of the complex plane, since it scales $n_V$ by a
+positive constant. It is therefore multiplication by some
+$\gamma\in\mathbb K^\times$ (take the ratio of the image of any nonzero
+basis vector to that vector). Hence $\det T=|\gamma|^2$ is a
+field norm. But $\det T=\ell'/\ell$ has odd valuation at both
+inert primes, whereas any nonzero field norm has even valuation
+there by factorization of fractional ideals in the maximal order.
 This contradiction proves nonvanishing. The resultant is of
 polylogarithmic size by the determinant formula. By squarefreeness,
 the entire common part of the two norms outside $d$ divides it.
 Removing the primes of $d$ loses at most $|d|$ in each norm.
 In fact, putting $r_0=r/(r,|d|)$ and $s_0=s/(s,|d|)$, we have
 \[
- R=\frac{ab\,r_0s_0}{(r_0,s_0)},\qquad
+ R=\frac{\ell\ell'\,r_0s_0}{(r_0,s_0)},\qquad
  (r_0,s_0)\mid\operatorname{Res}(Q_B,Q_C).
 \]
 This proves the bounds for $R$ and also $(r,s)\le L^{O(1)}$.
 
 \paragraph{Counting short vectors.}
-We use the ordinary estimates,
-for each fixed positive integer $j$ and $U\ge1$,
+For each fixed positive integer $j$ and $Z\ge1$ we have
 \[
-     \sum_{t\le U}\tau(t)^j\ll_j U(\log(2U))^{O_j(1)},\qquad
-     r_2(t)\le4\tau(t)\quad(t\ge1).
+     \sum_{t\le Z}\tau(t)^j\ll_j Z(\log(2Z))^{O_j(1)}
 \]
-The first follows by majorizing with $U$ times a harmonic sum
-and using the Euler product through $U$ with Mertens' theorem.
-The second follows by Gaussian factorization. In particular for
-any specified positive divisor $g$, the number of Gaussian
-integers of norm $\asymp D$ divisible \emph{in norm} by $g$
-is $\ll (D/g)\tau(g)L^{O(1)}$, using submultiplicativity.
-It is zero if $g$ exceeds the norm range.
+by majorizing with $Z$ times a harmonic sum and using the Euler
+product through $Z$ with Mertens' theorem. Together with the
+multiplicity bound this shows that for any positive integer $g$,
+the number of $n\in U$ of normalized norm $\asymp D$ divisible
+\emph{in norm} by $g$ is $\ll (D/g)\tau(g)L^{O(1)}$, using
+submultiplicativity. It is zero if $g$ exceeds the norm range.
 
 Group the divisors in \eqref{eq:13:2} by $E\le e<2E$, with dyadic $E$.
 Failure supplies a nonzero $z$ of length below
 $T=\sqrt{2E}\,L^{-K}$. Ignore this block if $T<1$.
 For a fixed such $z$ write any witnessing $e$ as $e=e_0 e_1 e_2$,
-where $e_0\mid ab$ and
+where $e_0\mid \ell\ell'$ and
 \[
               e_1\mid(r,Q_B(z)),\qquad e_2\mid(s,Q_C(z)).
 \]
-This is possible by assigning each prime outside $ab$ to one of
+This is possible by assigning each prime outside $\ell\ell'$ to one of
 its prescriptions. All factors divide the nonzero integer
-$F(z)=ab\,Q_B(z)Q_C(z)$. For each choice of the three factors
-the number $P$ of pairs of Gaussian integers satisfies
+$F(z)=\ell\ell'\,Q_B(z)Q_C(z)$. For each choice of the three factors
+the number $P_1$ of pairs $(n,m)$ satisfies
 \[
- P\ll \frac{D^2}{e_1 e_2}\tau(e_1)\tau(e_2)L^{O(1)}
+ P_1\ll \frac{D^2}{e_1 e_2}\tau(e_1)\tau(e_2)L^{O(1)}
  \ll \frac{D^2}{E}L^{O(1)}\tau(F(z))^2
 \]
-since $e_0\le ab$. Summing the choices costs at most
+since $e_0\le \ell\ell'$. Summing the choices costs at most
 $\tau(F(z))^3$. Uniformly in the block,
 \begin{equation}
                  \sum_{0<|z|\le T}\tau(F(z))^5
                        \ll T^2 L^{O(1)}.\label{eq:13:4}
 \end{equation}
-Indeed remove $ab$ by submultiplicativity and use Cauchy on
+Indeed remove $\ell\ell'$ by submultiplicativity and use Cauchy on
 the two remaining factors. The map $z\mapsto \adj B\,z$
 is injective into the disc of radius $T L^{O(1)}$. Thus the
 tenth moment of $\tau(Q_B(z))$ in the sum is bounded in total
-by $T^2 L^{O(1)}$ by the two ordinary estimates above. The
+by $T^2 L^{O(1)}$ by the multiplicity and divisor moment bounds. The
 other map is treated identically.
 
 Combining \eqref{eq:13:4} with the count for each vector gives at most
@@ -5025,12 +5498,12 @@ of order $e$. This proves the theorem.
 \subsection{Cost of discarded pairs}
 
 Even on an exceptional compatible pair, the number of primitive
-$y\in\Lambda$ of length at most $U$ is $O(1+U^2/R)$ uniformly.
+$y\in\Lambda$ of length at most $Z$ is $O(1+Z^2/R)$ uniformly.
 This is the primitive disc bound of Section~\ref{sec:tools}. Consequently for
-$U\ll\sqrt{ND}\,L^{O(1)}$ with the exponent fixed in advance,
+$Z\ll\sqrt{ND}\,L^{O(1)}$ with the exponent fixed in advance,
 every compatible pair gives at most $(N/D)L^{O(1)}$ such $y$.
 For each $c,y$ the two partners $w,w'$ in \eqref{eq:13:1} are determined
-over the rationals and can then be tested for integrality.
+over the rationals and can then be tested for membership in $A$.
 The total number $P_{\rm exc}$ of such configurations for
 discarded pairs therefore satisfies
 \[
@@ -5486,8 +5959,8 @@ fixed exponent independent of the roughness parameter $C$ below.
 All implicit constants may depend on the fixed bounds.
 
 \paragraph{Data.}
-Let $n,m$ range over Gaussian integers with squarefree norms
-$r=\Nm n\asymp D$, $s=\Nm m\asymp D$, each with
+Let $n,m$ range over the fixed ideal $U$ with squarefree normalized norms
+$r=n_U(n)\asymp D$, $s=n_U(m)\asymp D$, each with
 divisor count bounded by a log factor. Retain any subset of pairs.
 Assume $(r,s)$ is bounded by a log factor. For each retained
 pair let $\Lambda$ be the inverse image of a line modulo a
@@ -5502,12 +5975,12 @@ log factor, each $p\mid R$ divides exactly one of $r,s$. Its
 prescribed line lies in the zero set modulo $p$ of the corresponding
 form among
 \[
-         Q_1(x)=\Nm(B_1 x),\qquad Q_2(x)=\Nm(B_2 x)
+         Q_1(x)=n_V(B_1 x),\qquad Q_2(x)=n_V(B_2 x)
 \]
 with $Q_1$ assigned to $r$ and $Q_2$ to $s$. Here $B_i$ are fixed
 nonsingular integral two-by-two matrices of size bounded by a log
-factor and $\Nm$ on vectors denotes the sum of squares. Thus, for
-a chosen nonzero generator
+factor, and $n_V$ is the fixed integral quadratic form in the
+basis of the ideal $V$. Thus, for a chosen nonzero generator
 $w_p$ of that line, $p\mid Q_i(x)$ whenever
 $[x,w_p]=0\bmod p$, where brackets denote determinant.
 Whenever present and assigned to the first norm, the line is
@@ -5536,7 +6009,7 @@ each of length between $NL^{-O(1)}$ and $NL^{O(1)}$.
 On each bin, separately in each residue
 class $t=t_0+Rk$ modulo $R$, project $h_{nm}(t)$ orthogonally
 in counting measure onto the sum of the periodic spaces in $k$
-of periods $\le L^V$, $V$ fixed. Extend the projection $h^0_{nm}$
+of periods $\le L^{V_0}$, $V_0$ fixed. Extend the projection $h^0_{nm}$
 by zero elsewhere, in particular at zero.
 
 \begin{theorem}[Average over the projected weights]\label{thm:projected}
@@ -5556,9 +6029,9 @@ parameters,
 \subsection{Expansion of the projection}
 Write $\ee(t)=\exp(2\pi i t)$. On a fixed bin of length $W$
 and in one residue modulo $R$, the distinct frequencies in $k$
-are reduced fractions of denominators $\le L^V$. The normalized
+are reduced fractions of denominators $\le L^{V_0}$. The normalized
 Gram matrix differs from identity in row sum norm by
-$\ll L^{O(V+1)} R/W$ by spacing and geometric progressions.
+$\ll L^{O(V_0+1)} R/W$ by spacing and geometric progressions.
 Since $W/R\gg N^{1/3}L^{-O(1)}$, inversion by a geometric series
 gives the same error bound for the inverse. The vector of
 inner products of $h_{nm}$ with the exponentials, normalized
@@ -5569,7 +6042,7 @@ count by $W/R$ costs $O(N^{-1/3}L^{O(1)})$ pointwise, including
 summation over the frequencies. For $t$ in the bin this gives
 \[
  h^0_{nm}(t)
-    =\sum_{j\le L^V}\sum_{l\mid j}\mu(j/l) H_l(t)
+    =\sum_{j\le L^{V_0}}\sum_{l\mid j}\mu(j/l) H_l(t)
        +O(N^{-1/3}L^{O(1)}),
 \]
 where
@@ -5577,7 +6050,7 @@ where
     H_l(t)=\frac{Rl}{W}
                   \sum_{\substack{t'\ {\rm in\ bin}\\
                                  t'\equiv t\bmod Rl}}h_{nm}(t'),
-                      \qquad l\le L^V .\label{eq:15:2}
+                      \qquad l\le L^{V_0} .\label{eq:15:2}
 \end{equation}
 Indeed a full numerator sum of period $l$ gives
 $l\ind_{Rl\mid t-t'}$ in the same class. M\"obius inversion
@@ -5608,31 +6081,31 @@ There are only $L^{O(1)}$ possible $b$ and classes, so the first
 restricted weight may still be taken common after partition.
 Denote the restricted weights again by $f,g_{nm}$. For fixed
 $t\bmod b$, \eqref{eq:15:2} is a function of $t\bmod e$ supported on units.
-Expand it on the units in characters $\theta\bmod e$, extended
-by zero. Its coefficients $c_\theta$ satisfy
-$\sum |c_\theta|^2\ll L^{O(1)}$ by Parseval, and explicitly
+Expand it on the units in characters $\vartheta\bmod e$, extended
+by zero. Its coefficients $c_\vartheta$ satisfy
+$\sum |c_\vartheta|^2\ll L^{O(1)}$ by Parseval, and explicitly
 \begin{equation}
- c_\theta=\frac{eb}{W\varphi(e)}
+ c_\vartheta=\frac{eb}{W\varphi(e)}
    \sum_{\substack{t'\ {\rm in\ bin}\\t'\equiv t\bmod b}}
-                  h_{nm}(t')\overline{\theta(t')}.\label{eq:15:3}
+                  h_{nm}(t')\overline{\vartheta(t')}.\label{eq:15:3}
 \end{equation}
 For each $p\mid e$ write $y=\ell_p(y)w_p\bmod p$. Thus
-$\theta([x,y])=\Theta(x)\Theta'(y)$ with
+$\vartheta([x,y])=\Theta(x)\Theta'(y)$ with
 \[
- \Theta(x)=\prod_{p\mid e}\theta_p([x,w_p]),\qquad
- \Theta'(y)=\prod_{p\mid e}\theta_p(\ell_p(y)).
+ \Theta(x)=\prod_{p\mid e}\vartheta_p([x,w_p]),\qquad
+ \Theta'(y)=\prod_{p\mid e}\vartheta_p(\ell_p(y)).
 \]
 The contribution for the pair, with the restrictions fixed,
 is now
 \[
- \sum_{\theta\bmod e} c_\theta
+ \sum_{\vartheta\bmod e} c_\vartheta
     \left(\sum_x f(x)\Theta(x)\right)
     \left(\sum_y g_{nm}(y)\Theta'(y)\right).
 \]
-Here both $\Theta$ and $\Theta'$ depend on $\theta$ and the lattice.
+Here both $\Theta$ and $\Theta'$ depend on $\vartheta$ and the lattice.
 The second factor satisfies
 \begin{equation}
-       \sum_{\theta\bmod e}
+       \sum_{\vartheta\bmod e}
         \left|\sum_y g_{nm}(y)\Theta'(y)\right|^2
                     \ll M^2 L^{O(1)},\label{eq:15:4}
 \end{equation}
@@ -5655,7 +6128,7 @@ primes outside the conductor can be omitted on the support of
 $h_{nm}$. Group by inducing character at the cost of only a
 log factor. By \eqref{eq:15:4} and its first-side analogue the contribution
 per pair is at most $M^2 L^{O(1)}$ times the maximum coefficient
-magnitude. Explicitly, if $\psi$ induces $\theta$ and the fixed
+magnitude. Explicitly, if $\psi$ induces $\vartheta$ and the fixed
 class modulo $b$ is $a$, set
 \[
  d_q=b_q\overline{\psi(d_1q)}\,
@@ -5674,8 +6147,8 @@ sequence $|d_q|\le1$ and any prescribed $J'$ that
 \end{equation}
 by increasing $C$.
 
-Each norm occurs only a log factor number of times by the divisor
-restriction. Enlarge both norm sums to the same full integer
+Each norm occurs only a log factor number of times by the multiplicity
+bound of Section~\ref{sec:lattices} and the divisor restriction. Enlarge both norm sums to the same full integer
 interval $[1,cD]$ for a fixed sufficiently large $c$.
 Replace each character by its primitive inducing character.
 The resulting error in the norm-pair sum of squares is acceptable
@@ -5712,12 +6185,12 @@ blocks. This gives \eqref{eq:15:5} since nonprincipality forces a prime
 divisor of the conductor and hence $F\gg L^C$. The integer $k$
 can be fixed in terms of $\sigma$ alone.
 
-\subsection{Large conductors and the two Gaussian forms}
+\subsection{Large conductors and the two norm forms}
 For conductors $>L^{H_0}$, Cauchy in the character variable
 using \eqref{eq:15:3}, \eqref{eq:15:4} bounds the contribution per pair by
 \begin{equation}
  M L^{O(1)}
-       \max_\theta\left|\sum_x f(x)\Theta(x)\right|,\label{eq:15:6}
+       \max_\vartheta\left|\sum_x f(x)\Theta(x)\right|,\label{eq:15:6}
 \end{equation}
 over this range only. Indeed \eqref{eq:15:3} has a square-summable coefficient vector of norm at
 most a log factor, while \eqref{eq:15:4} bounds the norm of the second-side
@@ -5823,42 +6296,42 @@ for large conductors on choosing $H$ large enough at the outset.
 Finally choose $C$ after $H_0$ to handle \eqref{eq:15:5}. This proves \eqref{eq:15:1}.
 \hfill\qedsymbol
 
-\section{Twisted variance by moving a Gaussian divisor}\label{sec:transfer}
+\section{Twisted variance by moving an ideal factor}\label{sec:transfer}
 
 We now prove the determinant estimate for a nonprincipal
-character when the first column has a short Gaussian divisor.
-The identity $[nu,w]=[u,\bar n w]$ moves that divisor into the
-second column. We simultaneously change lattice coordinates
-using an auxiliary inert prime. Averaging over this prime
-before applying Cauchy's inequality has two effects. Equal
+character when the first column has a short factor. We move
+that factor into the second column by
+$[nu,w]_A=[u,T_n w]_V$ and simultaneously change lattice
+coordinates using an auxiliary inert prime. Averaging over this
+prime before applying Cauchy's inequality has two effects. Equal
 primes contribute little by counting, while different primes
 give the two nonproportional quadratic forms of
 Theorem~\ref{thm:line-minima}. The new first column then carries
-a weight common to all pairs of Gaussian divisors. This is the
+a weight common to all pairs of short factors. This is the
 independence needed in Section~\ref{sec:periods}.
 
 Write $L=\log X$, $X^{.51}\le N\le X^{.58}$,
 $X^\sigma\le D\le N^{1/3-\delta}$ with fixed $\sigma,\delta>0$,
 and $M=N/D$. In this section a log factor means $L^{O(1)}$ with
 fixed exponent independent of the roughness parameter $C$ below.
-Use $[z,w]=\det(z,w)$ on integer two-vectors, also viewed as
-Gaussian integers of norm $\Nm z=|z|^2$. All weights may be
-complex. A divisor bounded weight on vectors is bounded by
-$L^{O(1)}\tau(\Nm z)^{O(1)}$. Every fixed absolute moment summed
-in a disc of squared radius $S=X^{O(1)}$, excluding zero, is
-$\ll S L^{O(1)}$ by $r_2(j)\le4\tau(j)$ and the ordinary divisor
-moment bounds. A Gaussian integer has at most $4\tau(\Nm z)^2$
-Gaussian divisors by unique factorization.
+Take fixed $A,U,V$ as in Section~\ref{sec:lattices}, writing
+$[z,w]$ for the determinant in the indicated coordinates. All
+weights may be complex. A divisor bounded weight on a nonzero
+vector $z\in I$ is bounded by $L^{O(1)}\tau(n_I(z))^{O(1)}$.
+Every fixed absolute moment summed over $0<n_I(z)\le S=X^{O(1)}$
+is $\ll S L^{O(1)}$ by Section~\ref{sec:lattices}.
 
 \begin{theorem}[Twisted determinant variance]\label{thm:twisted-variance}
-Let $G$ be supported on primitive vectors and given there by
+Let $G$ be supported on primitive vectors in $A$ and given there by
 \[
-                G(z)=\sum_{nu=z} \alpha(n)\beta(u)
+                G(z)=\sum_{\substack{nu=z\\n\in U,\ u\in V}}
+                             \alpha(n)\beta(u)
 \]
-with independent divisor bounded weights on primitive Gaussian
-integers, $\Nm n\asymp D$ odd squarefree, $\Nm u\asymp M$.
-Let $W$ be an arbitrary divisor bounded weight supported on
-primitive $w$ with $|w|\asymp\sqrt N$. Take a nonzero integer
+with independent divisor bounded weights supported on primitive
+vectors, $n_U(n)\asymp D$ squarefree, $n_V(u)\asymp M$, and both
+normalized norms prime to $P$. Let $W$ be an arbitrary divisor
+bounded weight supported on primitive $w\in A$ with $n_A(w)\asymp N$.
+Take a nonzero integer
 $d$ with $|d|\le L^{O(1)}$ and any set of distinct positive
 squarefree $q\ll N L^{O(1)}$
 all of whose prime factors exceed $L^C$. Assign any nonprincipal
@@ -5866,11 +6339,11 @@ character $\chi_q$ modulo $q$ to each. Then, for every $J$ and
 all sufficiently large fixed $C$,
 \begin{equation}
  \sum_q\left|
-   \sum_{[z,w]=qd}G(z)W(w)\chi_q(w/z)\right|^2
+   \sum_{[z,w]_A=qd}G(z)W(w)\chi_q(w/z)\right|^2
                           \ll_J N^3 L^{-J}.\label{eq:twisted-variance}
 \end{equation}
 Here $w/z$ denotes the unique unit $\lambda\bmod q$ such that
-$w\equiv\lambda z\bmod q$. It exists by primitivity at every
+$w\equiv\lambda z\bmod qA$. It exists by primitivity at every
 $p\mid q$ and the determinant condition. One may also multiply
 $G$ by a bounded periodic weight of modulus $L^{O(1)}$ and by
 a smooth weight in $z/\sqrt N$ whose derivatives of each fixed
@@ -5878,17 +6351,19 @@ order (including order zero) are $L^{O(1)}$ on a fixed
 neighbourhood of the annulus. These weights, $G$, $W$ and $d$
 are common to all $q$. The estimate is uniform in $N,D,d$, the
 set of moduli, their characters, the weights and the optional
-multipliers, subject to the fixed bounds above.
+multipliers, subject to the fixed bounds above. A simultaneous
+change to a fixed negatively oriented basis of $A$ is also allowed,
+by changing the sign of $d$ and pulling back the weights.
 \end{theorem}
 
 \subsection{Preparing a linear sum}
 \begin{proof}[Proof of Theorem~\ref{thm:twisted-variance}]
 For one fixed determinant and either primitive vector there are
-$O(1)$ possibilities for its partner, by progression spacing.
+$O(1)$ possibilities for its partner, by progression spacing in the fixed coordinates.
 By Cauchy and the divisor bounds the inner sum in \eqref{eq:twisted-variance} is
 $O(N L^{O(1)})$. It suffices then to prove
 \begin{equation}
- \sum_q b_q\sum_{[z,w]=qd} G(z)W(w)\chi_q(w/z)
+ \sum_q b_q\sum_{[z,w]_A=qd} G(z)W(w)\chi_q(w/z)
                          \ll N^2 L^{-J'}\label{eq:16:2}
 \end{equation}
 for arbitrary $|b_q|\le1$ and any prescribed $J'$. Indeed the
@@ -5900,18 +6375,19 @@ weights. In all absolute error estimates each triple $n,u,w$
 determines at most one $q$. Even on dropping the primitivity
 of $z$ we have $O(N^2)$ triples before restrictions. The summed
 fixed moments of their divisor majorants are $\ll N^2 L^{O(1)}$,
-also with extra fixed powers of $\tau(\Nm z)$ by submultiplicativity.
+also with extra fixed powers of $\tau(n_A(z))$ since $n_A(nu)=n_U(n)n_V(u)$.
 Thus a subset of relative size $O(L^{-H})$ costs at most
 $N^2 L^{-H/2+O(1)}$.
 
-First restrict to $(\Nm n,q)=1$. For each $n,u$ with primitive $z$, and
-each $p\mid \Nm n$ above $L^C$, the omitted $w$ with $p\mid q$
+First restrict to $(n_U(n),q)=1$. For each $n,u$ with primitive $z$, and
+each $p\mid n_U(n)$ above $L^C$, the omitted $w$ with $p\mid q$
 are on a prescribed line modulo $p$, hence number $O(N/p)$
 by grid counting since $p\ll D\ll\sqrt N$. There are $O(L)$
 such primes for each $n$, so the total number of omitted triples
 is $O(N^2 L^{1-C})$. Now even without imposing integral
 primitivity on $z$, its reduction at every $p\mid q$ is nonzero
-since $u$ is primitive and $n$ a unit in the Gaussian ring there.
+since $u$ is primitive and multiplication by $n$ has determinant
+$n_U(n)$ prime to $q$.
 Consequently the scalar remains well defined on determinant pairs.
 
 Impose integral primitivity by the ordinary M\"obius sum over
@@ -5920,7 +6396,9 @@ at any desired precision. Indeed there are $O(N L^{-H})$
 nonzero $z$ with a larger common divisor by counting multiples.
 The sum of the absolute convolution weights over factorizations
 of $z$, even multiplied by the number of coordinate divisors,
-is divisor bounded in $z$. Cauchy on $z$ and summation over
+is divisor bounded in $z$ by Section~\ref{sec:lattices}, since
+$e^2\mid n_A(z)$ for every such coordinate divisor $e$.
+Cauchy on $z$ and summation over
 all $w$ therefore give a truncation error $O(N^2 L^{-H/2+O(1)})$,
 with the exponent in $O(1)$ independent of $H$.
 For each retained $e$, split $n,u$ by classes modulo the least
@@ -5928,71 +6406,76 @@ common multiple of $e$ and the given period. Both the divisibility
 test and the periodic multiplier are constant on each pair of
 classes. For the smooth multiplier, take a smooth extension
 with compact support by a fixed cutoff on the annulus. Its
-composition with multiplication in the variables
+composition with the fixed integral bilinear multiplication map in
+coordinates of the variables
 $n/\sqrt D,u/\sqrt M$ has a separated Fourier expansion on fixed
 boxes, using cutoffs equal to one on both supports. The absolute
 coefficient sum is at most a log factor by integration by parts.
 Modulating the two coefficients thus costs only a fixed power
 of $L$ in the required uniform bound.
-We may also assume the individual weights and $\tau(\Nm n)$
+We may also assume the individual weights and $\tau(n_U(n))$
 are bounded by fixed log factors by truncating at sufficiently
 large levels and using the absolute moments. For example, the
-triples with $\tau(\Nm n)>L^P$ number $O(N^2 L^{-P+O(1)})$
+triples with $\tau(n_U(n))>L^{P_1}$ number $O(N^2 L^{-P_1+O(1)})$
 by the first moment. The analogous bound holds for each
 coefficient, and the same truncations work for all Fourier
 frequencies. Thus it suffices
 to handle \eqref{eq:16:2} with the $n,u,w$ weights separate, with no further
 primitivity condition on $z=nu$, and with $(r,q)=1$ where
-$r=\Nm n$. Increase $J'$ in this separated estimate to cover
+$r=n_U(n)$. Increase $J'$ in this separated estimate to cover
 all the preceding losses.
 
 \subsection{Two simultaneous changes of variables}
-Choose an auxiliary exponent $E$ large, and let $a$ range over
-inert primes in $[A,2A]$, $A=L^E$. Take $E$ larger than the
-exponent bounding $|d|$ and $C>E+1$. Thus $a$ is prime to $qd$,
-and to every $r$ since each $n$ is primitive. We will specify
+Choose an auxiliary exponent $E$ large, and let $\ell$ range over
+inert primes prime to $P$ in $[Z,2Z]$, $Z=L^E$. Take $E$ larger than the
+exponent bounding $|d|$ and $C>E+1$. Thus $\ell$ is prime to $qd$,
+and to every $r$ by squarefreeness and inertness. We will specify
 the required size of $E$ by bounding the diagonal contribution
 in a second moment. The number of such primes is
-$\gg A/\log A$ by the prime number theorem modulo four.
+$\gg Z/\log Z$ by the prime number theorem in fixed progressions.
+Indeed the nontrivial quadratic character of $\mathbb K$ takes
+value $-1$ on half the reduced classes modulo the absolute
+field discriminant, and $P$ is fixed.
 
-For each $a$, assign the primitive $u$ its line modulo $a$.
-Except for $O(aL^{-2K})$ lines, their inverse-image lattices
-have minimum at least $\sqrt a L^{-K}$, by counting short nonzero
-vectors (each has length below $a$ and determines one line).
-Each line contains $O(M/a)$ relevant vectors, by counting its $a$
-residue classes and using $a=o(\sqrt M)$. Thus the triples over
+For each $\ell$, assign the primitive $u$ its line modulo $\ell$.
+Except for $O(\ell L^{-2K})$ lines, their inverse-image lattices
+have minimum at least $\sqrt\ell L^{-K}$, by counting short nonzero
+vectors (each has length below $\ell$ and determines one line).
+Each line contains $O(M/\ell)$ relevant vectors, by counting its $\ell$
+residue classes and using $\ell=o(\sqrt M)$. Thus the triples over
 the excluded lines contribute $O(N^2 L^{-2K+O(1)})$ in \eqref{eq:16:2},
-uniformly in $a$, by the truncated supremum bounds. The
+uniformly in $\ell$, by the truncated supremum bounds. The
 exponent in $O(1)$ is independent of $K,E$, so we may fix $K$
 before $E$. On each remaining line choose a reduced positively
 oriented basis of its inverse image, written as $\adj B$
 (the adjugate is an involution in dimension two).
-Then $\det B=a$, $\|B\|+\|\adj B\|\ll\sqrt a L^K$. At most
+Then $\det B=\ell$, $\|B\|+\|\adj B\|\ll\sqrt\ell L^K$. At most
 $L^{O(K+1)}$ of these $B$ can have the same image line modulo
-$a$. Indeed every such $B$ spans the inverse image of its own
-image line, since both lattices have index $a$. For a fixed image
+$\ell$. Indeed every such $B$ spans the inverse image of its own
+image line, since both lattices have index $\ell$. For a fixed image
 line the integral changes of basis have entries $O(L^{2K})$,
 so their number is $O(L^{8K})$. Denote the set of
-chosen $B$ by $\mathcal B_a$.
+chosen $B$ by $\mathcal B_{\ell}$.
 
 For each such basis make the change
 \[
-             u=\adj B\, x,\qquad v=B(\bar n w).
+             u=\adj B\, x,\qquad v=B(T_n w).
 \]
 Then $x$ is primitive and
 \begin{equation}
- [x,v]=[u,\bar n w]=[nu,w]=qd,\qquad
-                      v/x\equiv ar(w/z)\pmod q .\label{eq:16:3}
+ [x,v]=[u,T_n w]_V=[nu,w]_A=qd,\qquad
+                      v/x\equiv \ell r(w/z)\pmod q .\label{eq:16:3}
 \end{equation}
-The first equality uses $B\adj B=aI$ and the second uses
-$[s,t]=\Im(\bar s t)$. For the scalar relation multiply
-$w=(w/z)nu\bmod q$ first by $\bar n$ then by $B$. All these
+The first equality uses $B\adj B=\ell I$ and the second uses
+the adjugate identity of Section~\ref{sec:lattices}. For the
+scalar relation apply $T_n$ and then $B$ to
+$w\equiv(w/z)nu\bmod qA$, using $T_n(nu)=ru$. All these
 maps preserve nonzero residues at primes dividing $q$.
 The content $c$ of $v$ divides $|d|$, since it divides $qd$
 and is prime to $q$. Put $v=cy$ with $y$ primitive and
 $d_1=d/c$. Work separately at each $c\mid |d|$. We have
 \[
- |x|\asymp\sqrt{M/A},\qquad |y|\asymp\sqrt{NDA}
+ |x|\asymp\sqrt{M/Z},\qquad |y|\asymp\sqrt{NDZ}
 \]
 up to powers of $L$ depending on $K$ and the initial scales
 including the bound on $d$, independently of $E$. In the rest
@@ -6000,31 +6483,31 @@ of the proof the annuli for $x,y$ refer to these common ranges.
 In particular the number of pairs is $O(N^2 L^{O(1)})$
 with exponent independent of $E$.
 
-Average uniformly over $a$, denoting this operation by $\E_a$.
+Average uniformly over $\ell$, denoting this operation by $\E_{\ell}$.
 For $t=[x,y]=qd_1$ define
 \[
- F_a(x,y;t)=\sum_{B\in\mathcal B_a}\sum_n
+ F_{\ell}(x,y;t)=\sum_{B\in\mathcal B_{\ell}}\sum_n
     \alpha(n)\beta(\adj B\,x)
-      W\big((B^{-1}cy)/\bar n\big)\,
-      \overline{\chi_q(ar)},
+      W\big(T_n^{-1}B^{-1}cy\big)\,
+      \overline{\chi_q(\ell r)},
 \]
-where $W$ is zero on nonintegral arguments. The character
+where $W$ is zero off the ideal $A$. The character
 extension by zero enforces $(q,r)=1$. Conversely a nonzero term
-recovers integral $u,w$ with the required determinant by \eqref{eq:16:3}.
+recovers $u\in V,w\in A$ with the required determinant by \eqref{eq:16:3}.
 The line of $u$ determines the selected basis $\adj B$ uniquely,
-since $\beta$ imposes primitivity. The content of $B(\bar n w)$
+since $\beta$ imposes primitivity. The content of $B(T_n w)$
 is exactly $c$ by primitivity of $y$. Thus the part of the
 averaged sum for this $c$, after excluding the lines whose
 lattices have short vectors, equals
 \begin{equation}
  \sum_{\substack{x,y\ {\rm primitive\ in\ the\ annuli}\\
                      t=[x,y]=qd_1}}
-        b_q\chi_q(c)\chi_q(y/x)\ \E_a F_a(x,y;t).\label{eq:16:4}
+        b_q\chi_q(c)\chi_q(y/x)\ \E_{\ell} F_{\ell}(x,y;t).\label{eq:16:4}
 \end{equation}
 Here and below such a sum includes $q$ in the specified set.
 The scalar on $x$ is well defined throughout this sum because
 $x,y$ are primitive. In particular \eqref{eq:16:3} gives
-$\chi_q(w/z)=\chi_q(c)\chi_q(y/x)\overline{\chi_q(ar)}$.
+$\chi_q(w/z)=\chi_q(c)\chi_q(y/x)\overline{\chi_q(\ell r)}$.
 Once the determinant and the scalar are specified, the remaining
 weight on $x$ for each basis is $\beta(\adj B\,x)$, independently
 of $n$.
@@ -6033,49 +6516,51 @@ of $n$.
 Apply Cauchy in $x,y$ to \eqref{eq:16:4} to remove the common bounded
 multiplier. Here $q=[x,y]/d_1$ is determined. In particular
 the square is bounded by $N^2 L^{O(1)}$ times the sum of
-$|\E_a F_a|^2$, with exponent independent of the auxiliary
+$|\E_{\ell} F_{\ell}|^2$, with exponent independent of the auxiliary
 prime exponent. The resulting target is
 \begin{equation}
- \E_{a,b}\sum_{\substack{x,y\ {\rm primitive\ in\ the\ annuli}\\
+ \E_{\ell,\ell'}\sum_{\substack{x,y\ {\rm primitive\ in\ the\ annuli}\\
                           [x,y]=qd_1}}
-       F_a(x,y;t)\overline{F_b(x,y;t)}
+       F_{\ell}(x,y;t)\overline{F_{\ell'}(x,y;t)}
                   \ll N^2 L^{-J''}\label{eq:16:5}
 \end{equation}
 for sufficiently large prescribed $J''$, independent of $E$.
-The contribution with $a=b$ is negligible after increasing $E$.
-Indeed for fixed $y$ the line of $cy$ modulo $a$ is determined
-since $a\nmid c$ and $y$ is primitive. This must be the image
+The contribution with $\ell=\ell'$ is negligible after increasing $E$.
+Indeed for fixed $y$ the line of $cy$ modulo $\ell$ is determined
+since $\ell\nmid c$ and $y$ is primitive. This must be the image
 line of any contributing $B$,
 so only $L^{O(K+1)}$ bases can occur. For each such $B$ write
-$s_0=B^{-1}cy\in\Z[i]$. The number of possible $n$ is at most
-$4\tau(\Nm s_0)^2$. Hence by Cauchy over bases and the sup
-bounds, for fixed $a$ the diagonal sum is bounded by
+$s_0=B^{-1}cy$. It must lie in $V$. Since
+$T_n w=(\bar n/N(U))w$ with factors in $U^{-1}$ and $A$,
+the number of possible $n$ is $\ll\tau(n_V(s_0))^2$ by
+Section~\ref{sec:lattices}. Hence by Cauchy over bases and the sup
+bounds, for fixed $\ell$ the diagonal sum is bounded by
 \[
-  L^{O(1)}\frac{M}{A}\sum_{B\in\mathcal B_a}
-     \sum_{0<|s_0|\ll\sqrt{ND} L^{O(K+1)}}\tau(\Nm s_0)^4
+  L^{O(1)}\frac{M}{Z}\sum_{B\in\mathcal B_{\ell}}
+     \sum_{0<|s_0|\ll\sqrt{ND} L^{O(K+1)}}\tau(n_V(s_0))^4
                      \ll N^2 L^{O(1)} .
 \]
 Here $y\mapsto s_0$ is injective for fixed $B$. The factor
-$\sqrt A$ in the radius bound for $y$ cancels against the
-$1/\sqrt A$ in $\|B^{-1}\|$, giving the indicated range with
+$\sqrt Z$ in the radius bound for $y$ cancels against the
+$1/\sqrt Z$ in $\|B^{-1}\|$, giving the indicated range with
 the fixed annulus and $d$ exponents understood. In the last
-estimate $M/A$ multiplies $O(A)$ basis choices and a divisor
+estimate $M/Z$ multiplies $O(Z)$ basis choices and a divisor
 moment of size $ND$ times log factors. Thus the last logarithmic
-exponent, say $P$, is independent of $E$. The two independent
-prime averages give the diagonal probability $O((\log A)/A)$.
-Taking $E>P+J''+2$ suffices. Fix $E$ hereafter.
-All counts and losses polynomial in $A$
+exponent, say $P_2$, is independent of $E$. The two independent
+prime averages give the diagonal probability $O((\log Z)/Z)$.
+Taking $E>P_2+J''+2$ suffices. Fix $E$ hereafter.
+All counts and losses polynomial in $Z$
 can now be included in fixed log factors.
 
-Fix different $a,b$ and choices $B\in\mathcal B_a$,
-$B'\in\mathcal B_b$. Expand the two Gaussian factors in \eqref{eq:16:5},
-writing $n,m$ for them and $r,s$ for their norms. The necessary
+Fix different $\ell,\ell'$ and choices $B\in\mathcal B_{\ell}$,
+$B'\in\mathcal B_{\ell'}$. Expand the two short factors in \eqref{eq:16:5},
+writing $n,m$ for them and $r,s$ for their normalized norms. The necessary
 conditions on $y$ are those of Theorem~\ref{thm:line-minima} since
 \[
-               cy=B(\bar n w)=B'(\bar m w')
+               cy=B(T_n w)=B'(T_m w')
 \]
-for integral vectors $w,w'$. Discard incompatible pairs.
-For the others put $R=\prod_{p\mid abrs,\ p\nmid d}p$ and
+for $w,w'\in A$. Discard incompatible pairs.
+For the others put $R=\prod_{p\mid \ell\ell'rs,\ p\nmid d}p$ and
 let $\Lambda$ be the prescribed line lattice there. We have
 $R\asymp D^2$ up to log factors. By truncation,
 $\tau(R)\le4\tau(r)\tau(s)\le L^{O(1)}$, and by the resultant
@@ -6096,8 +6581,8 @@ of $\Lambda$ and write $y=HY$. The weights now separate into
 \[
 \begin{aligned}
  f(x)&=\beta(\adj B\,x)\overline{\beta(\adj B'\,x)},\\
- g_{nm}(y)&=W\big((B^{-1}cy)/\bar n\big)
-           \overline{W\big(((B')^{-1}cy)/\bar m\big)} ,
+ g_{nm}(y)&=W\big(T_n^{-1}B^{-1}cy\big)
+           \overline{W\big(T_m^{-1}(B')^{-1}cy\big)} ,
 \end{aligned}
 \]
 imposing the primitive and annulus restrictions separately.
@@ -6106,7 +6591,7 @@ fixed power of $L$. The only remaining coupling is the
 determinant function, zero except for
 \[
  h_{nm}(d_1q)=
-    \overline{\chi_q(a)}\chi_q(b)
+    \overline{\chi_q(\ell)}\chi_q(\ell')
            \overline{\chi_q(r)}\chi_q(s).
 \]
 Its support is prime to $R$ since $(d_1,R)=1$ and the characters
@@ -6118,7 +6603,7 @@ have to bound
      \sum_{x,Y} f(x)g_{nm}(HY)h_{nm}([x,HY])
 \]
 over the retained pairs. In particular the two functions $W$
-in $g_{nm}$ still impose the exact integrality tests.
+in $g_{nm}$ still impose the exact ideal membership tests.
 
 Apply Theorem~\ref{thm:shortperiod} with $T=D$, $\det H=R$
 and second weight $Y\mapsto g_{nm}(HY)$, normalizing both
@@ -6136,16 +6621,16 @@ sufficiently large common period bound. There are $O(D^2)$
 pairs and $D^2M^2=N^2$.
 
 Apply Theorem~\ref{thm:projected} to these same projections.
-Its common coefficient is $\overline{\chi_q(a)}\chi_q(b)$.
+Its common coefficient is $\overline{\chi_q(\ell)}\chi_q(\ell')$.
 For every $e\mid R$, the required minimum in the original
 lattice $\Lambda_e$ follows from Theorem~\ref{thm:line-minima}.
-Also $R/(R,rs)=ab$ and both these auxiliary primes are below
+Also $R/(R,rs)=\ell\ell'$ and both these auxiliary primes are below
 $L^C$.
-At primes dividing $r$ but not the product $a b s d$,
+At primes dividing $r$ but not the product $\ell\ell' s d$,
 the line is determined by $n,B$ alone, and is a zero line of
-$x\mapsto\Nm(\adj B\,x)$. The analogous assertion for $s$
+$x\mapsto n_V(\adj B\,x)$. The analogous assertion for $s$
 uses $m,B'$. The primes excepted from these two assertions
-have total product at most $ab(r,s)$ among the primes of $R$.
+have total product at most $\ell\ell'(r,s)$ among the primes of $R$.
 This verifies all of that theorem's hypotheses. In particular
 $f$ is independent of $n,m$. After normalization by fixed log
 factors the projected sum over pairs, even with absolute values
@@ -6156,10 +6641,10 @@ To see the order of the choices explicitly, at this point the
 truncations, $K$, $E$ and the exceptional set accuracy have
 already been fixed in that order. Let $P_0$ bound the exponent
 of the combined losses from the weight normalizations, the
-scalars and the $O(A^2)$ basis pairs. Choose
+scalars and the $O(Z^2)$ basis pairs. Choose
 $J_2,J_3>J''+P_0+2$, then the bins and periods for the first
 estimate and finally $C$ for the second and all earlier roughness
-requirements. The resulting bound is uniform in distinct $a,b$.
+requirements. The resulting bound is uniform in distinct $\ell,\ell'$.
 Together with the diagonal estimate this proves \eqref{eq:16:5}, hence \eqref{eq:16:2}
 and \eqref{eq:twisted-variance}.
 \end{proof}
@@ -6176,7 +6661,9 @@ Fix the inward margins and the excluded bands in the sieve of
 Sections~\ref{sec:densities}--\ref{sec:bands}. For each required
 comparison use the upper and lower dyadic approximations of
 Section~\ref{sec:model}.
-Write $F$ for its long product, $F_0$ for the model and $E=F-F_0$.
+Fix one pair of ideal representatives and one pair of residue
+classes. Write $F$ for the long product and $F_0$ for its model,
+both restricted to the chosen class of the long column. Put $E=F-F_0$.
 The exponents of individual factors relative to the long group
 avoid $1/3,1/2,2/3$ by at least $\omega=10^{-61}$. Set
 \[
@@ -6184,7 +6671,7 @@ avoid $1/3,1/2,2/3$ by at least $\omega=10^{-61}$. Set
 \]
 These last two symbols are the margins of
 Section~\ref{sec:decomposition}.
-Fix an integer $k\ge84$ with $1/k<\delta/4$. For all the tuned
+Fix an integer $k\ge84$ with $1/k<\delta/4$. For all the assigned
 indices of Section~\ref{sec:labels} this gives
 $h^{3/2}<X^{.885/k}<X^{\delta/2}$. The lower power bound on
 $H$ in Section~\ref{sec:descent} can use $.39/k$ and the
@@ -6197,7 +6684,7 @@ and rank accuracies and all real smoothness bounds. This specifies
 a finite accuracy in the cubic test $\mathcal C$ of
 Section~\ref{sec:descent}. Theorem~\ref{thm:descent} specifies a
 finite accuracy and basis bound in the scalar test $\mathcal S$.
-The fourth moment exponent for $E$ is absolute. These choices
+The fourth moment exponent for $E$ is fixed. These choices
 are independent of both the exponent controlling $N/H^k$ and the
 roughness $C$.
 
@@ -6208,14 +6695,14 @@ those with nonprincipal character. This is possible since the
 sum of absolute values is outside the column sums.
 On the first set keep $E$. On the second separate $F_0$ and $F$.
 For $F_0$ the expansion in Section~\ref{sec:decomposition} has
-divisor norms $\le X^{.000001}$, a common parity restriction and
+divisor norms $\le X^{.000001}$, fixed congruence conditions and
 a radial weight of bounded variation up to log factors. Thus
-Theorem~\ref{thm:free-gaussian} applies, for instance with its
+Theorem~\ref{thm:free-ideal} applies, for instance with its
 margins $3\delta/4,\delta/4$. Its saving can be prescribed since
 a nontrivial conductor is at least the smallest prime of $h$,
 which exceeds $L^C$. The same argument handles the free terms
 of $F$ after the decomposition of Section~\ref{sec:decomposition}.
-For a scalar saving $J$, use Theorem~\ref{thm:gaussian-decomposition}
+For a scalar saving $J$, use Theorem~\ref{thm:ideal-decomposition}
 with that accuracy. By \eqref{eq:12:3} its remainder costs $O(HNL^{-J})$. Request saving $J+B_J+1$ for
 the individual terms to absorb the total variation $O(L^{B_J})$.
 Use a single fourth moment exponent for these weights and $E$,
@@ -6227,7 +6714,7 @@ decompositions or between principal and nonprincipal indices
 need to be estimated.
 
 Choose the lower exponent $D_*$ for $N/H^k$ at least as large as all the
-lower thresholds for powering in Section~\ref{sec:descent},
+lower thresholds for powering in Theorem~\ref{thmPowerScalar},
 including the principal case. Put $D_1=D_*+2k+1$.
 The selection with target $(NL^{-D_*})^{1/k}$ gives
 \[
@@ -6243,10 +6730,11 @@ that test for $E$ follows from Proposition~\ref{prop-principal-endpoint}.
 On the other set every remaining input is of the second type
 in Section~\ref{sec:decomposition}. Its short scale lies in
 $[X^{\sigma/2},N^{1/3-\delta}]$. A primitive output forces both
-factors primitive. Odd norm can be imposed separately or by a
-periodic weight. Conjugation of the coefficient leaves this
+factors primitive. The normalized norms are prime to $P$ and the
+fixed residue restriction has been separated between the factors. Complex conjugation of the values leaves this
 class of convolutions invariant. Thus Theorem~\ref{thm:twisted-variance}
-applies to the first column, with lower exponent $\sigma/2$.
+applies to the first column (reversing the orientation merely
+negates the determinant), with lower exponent $\sigma/2$.
 Its smooth multiplier permits the first real phase, and the
 second column with its own phase is an arbitrary divisor bounded
 weight. These two phases are common throughout each endpoint sum.
@@ -6289,20 +6777,185 @@ required region by Proposition~\ref{prop-cubic-replacement}. All
 asymptotics henceforth let $X$ grow with these choices fixed.
 
 Let $B_0=|\mathcal Y|$. The sieve, including its band costs,
-gives in particular
+gives
 \[
  \liminf_{X\longrightarrow\infty}
-   \frac{\sum_{p\ {\rm prime}} f(p)}{S V B_0/(2L)}>.017,
- \qquad B_0\gg_C Y L^{-1650},\qquad
- S=\pi\prod_{p\equiv1\bmod4}\left(1-\frac{2}{p(p-1)}\right)>0 .
+   \frac{\sum_{p\ {\rm prime}} f(p)}{S V B_0/(PL)}>.017,
+ \qquad B_0\gg_C Y L^{-1650},\qquad S>0 .
 \]
-By unique factorization in $\mathbb Z[i]$, a representation of
-an odd prime as a sum of two positive squares is unique up to
-order. The condition that $x$ is even fixes the order, and
-the other coordinate determines $y$ uniquely. Thus
-$f(p)\le\|W\|_\infty$. Since $VY=X^{2/3}$ and the
-whole support lies in $[X/4,X)$, division by this fixed bound
-proves the theorem.
+For a prime on the support, the ideal $(ax+\theta y^3)/\ideal{i}$
+has norm $p$ and is one of at most two prime ideals. Each such ideal
+determines $ax+\theta y^3$ up to one of $u_{\mathcal O}$ units,
+and the element determines $x,y$. Thus
+$f(p)\le 2u_{\mathcal O}\|W\|_\infty$. Since $VY=X^{2/3}$ and
+the support lies in $[X/4,X)$, this gives the required lower bound.
+All choices may be made for each admissible class separately and
+there are only finitely many such classes for fixed $a,b$.
+\end{proof}
+
+\clearpage
+\section{Elliptic curves of prime conductor}\label{sec:ell}
+
+Brumer and McGuinness \cite{BM} studied ranks in a large sample
+of elliptic curves of prime conductor. For the related problem of
+counting curves by minimal discriminant without a primality
+restriction, see their conjecture in \cite[\S5]{BM}. Chan and
+Koymans \cite[Theorem~1.1 and Corollary~1.3]{CK} obtain the
+asymptotic under the \(abc\) conjecture and an unconditional
+estimate with a cutoff on \(c_4\).
+Howe and Joshi
+\cite[Theorem~3.10]{HJ} used a theorem of Iwaniec to obtain
+infinitely many conductors that are prime or products of two
+distinct primes. They also deduced infinitude of prime conductors
+from a conjecture of Hardy and Littlewood on quadratic polynomials.
+
+Merikoski \cite[Theorem~1.1 and \S1.1]{MerC} obtained a
+von Mangoldt weighted asymptotic for \(ax^2+by^3\) under a conjecture on Hecke
+eigenvalues and discussed the additional quadratic character
+that occurs in the root number. Here we restrict the variable
+being cubed to a fixed square class. This allows us both to apply
+Theorem~\ref{main} and to evaluate the character by reciprocity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ell}]
+For \(d=5\) or \(13\), apply Theorem~\ref{main} with
+\[
+        a=27,\qquad b=64d^3,\qquad
+        p=27x^2+64d^3y^6 .
+\]
+Take \(y\equiv1\bmod 6d\) and \(x\equiv r\bmod 6d\), where
+\(r=1\) or \(7\). Here \(P=6d\).
+In each case \((27r^2+64d^3,6d)=1\). Thus we have the asserted
+number of distinct primes for each choice. Choose \(t=\pm x\)
+so that \(t\equiv1\bmod4\), and put
+\(A=dy^2\), \(B=(t-1)/4\). The integral model
+\[
+                   E:\quad V^2+V=U^3+AU+B
+\]
+is a specialization of the family in \cite[(3.6)]{HJ}. Its
+invariants are
+\[
+       c_4=-48A,\qquad c_6=-216t,\qquad
+       \Delta=-64A^3-27t^2=-p .
+\]
+The squarefree discriminant gives minimality everywhere and good
+reduction away from \(p\), including at \(2\). Since \(p>3\)
+and \(p\nmid A\), Tate's algorithm \cite{Tate} gives multiplicative
+reduction of type \(\mathrm I_1\) at \(p\), with conductor exponent
+one. Also \(v_p(j(E))=-1\). Potential good reduction is invariant
+under isogeny. Indeed over a finite extension where the isogeny
+is defined, the rational Tate modules are isomorphic. At a place
+of residue characteristic different from the auxiliary prime,
+the N\'eron--Ogg--Shafarevich criterion
+\cite[Theorem~1]{ST} then gives simultaneous potential good reduction. Since the negative valuation of the \(j\)-invariant
+persists over extensions, the bad prime distinguishes the geometric
+isogeny classes.
+
+To determine the splitting, complete the square modulo \(p\).
+The cubic \(U^3+AU+t/4\) has a double root \(u\ne0\) in
+\(\mathbb F_p\) and factors as \((U-u)^2(U+2u)\).
+The two tangents at the node are rational precisely when \(3u\)
+is a square. Since \(t=8u^3\) in \(\mathbb F_p\), this is equivalent
+to \((6t/p)=1\), in Legendre symbol notation. The local signs
+are \(-1\) at infinity, \(1\) at good primes and \(-1\) or \(1\)
+at \(p\) according as the reduction is split or nonsplit
+\cite[Theorem~3.1]{DD}. Hence
+\[
+               w(E)=\left(\frac{6}{p}\right)
+                     \left(\frac{t}{p}\right).
+\]
+As \(t\equiv1\bmod4\), quadratic reciprocity, including the sign
+of \(t\), gives
+\[
+ \left(\frac{t}{p}\right)
+   =\left(\frac{p}{|t|}\right)
+   =\left(\frac{64d^3y^6}{|t|}\right)
+   =\left(\frac{d}{|t|}\right).
+\]
+The symbols on the right are Jacobi symbols. A prime dividing
+both \(t\) and \(dy\) would have its square dividing \(p\).
+Both choices of \(d\) are primes congruent to \(1\bmod4\).
+Thus \((d/|t|)=(r/d)\), which is \(1\) for \(r=1\) and \(-1\)
+for \(r=7\) in both cases. Since \(x,y\) are odd and prime to
+three, the possibilities are
+\[
+\begin{array}{c|cc|cc}
+ d & p\bmod24 &(6/p)& w(E),\ r=1 & w(E),\ r=7\\ \hline
+ 5 &11&-1&-1&1\\
+ 13&19&1&1&-1
+\end{array}
+\]
+This gives a separate lower bound for each choice of class and sign.
+
+Finally, at a point of order two we have \(V=-1/2\), so \(Z=2U\)
+satisfies
+\begin{equation}\label{eq:ell-cubic}
+                     Z^3+4AZ+2t=0 .
+\end{equation}
+This polynomial is Eisenstein at \(2\), excluding rational
+two-torsion. Since \(A\) is odd, direct counting gives
+\(\#E(\mathbb F_2)\in\{1,5\}\). At \(3\) the map
+\(U\mapsto U^3+AU\) is a permutation for \(d=13\) and zero for
+\(d=5\), so \(\#E(\mathbb F_3)\in\{1,4,7\}\), using \(3\nmid t\).
+At a prime of good reduction the reduction map is injective on
+torsion of order prime to the residue characteristic. Indeed the
+kernel is the formal group on the maximal ideal, where multiplication
+by such an order has unit linear coefficient. This rules out all
+odd torsion. Indeed only \(5\)
+could survive reduction at \(2\), and it is excluded at \(3\).
+\end{proof}
+
+\subsection{Consequences for modular forms and number fields}
+
+\begin{corollary}
+For each pair \(c,\varepsilon\) of Theorem~\ref{thm:ell}, the
+same lower bound holds for distinct prime levels \(p\equiv c\bmod24\)
+in \([X/4,X)\) admitting a rational normalized newform of weight
+two, trivial character and root number \(\varepsilon\).
+For \(\varepsilon=-1\) its \(L\)-function vanishes to odd order at
+\(s=1\), and the associated elliptic curve has odd
+\(\ell^\infty\)-Selmer corank for every prime \(\ell\).
+\end{corollary}
+\begin{proof}
+The curves in Theorem~\ref{thm:ell} are semistable. The modularity
+theorem of Wiles \cite[Theorem~0.4]{Wiles} and Taylor--Wiles
+\cite{TW} identifies their \(L\)-functions with those of normalized
+newforms of the indicated weight, character and exact level, with
+rational Fourier coefficients. The analytic assertion follows
+from the functional equation. For the curves of sign \(-1\)
+the parity theorem of T.~and V.~Dokchitser
+\cite[Theorem~1.4]{DD} gives
+\[
+       \operatorname{corank}_{\Z_\ell}
+           \operatorname{Sel}_{\ell^\infty}(E/\Q)
+                   \equiv 1\pmod 2
+\]
+simultaneously for every prime \(\ell\).
+\end{proof}
+
+If the \(\ell\)-primary part of the Tate--Shafarevich group is
+finite for some \(\ell\), the Kummer exact sequence identifies
+this corank with the Mordell--Weil rank. The conclusion about
+Selmer groups requires no such finiteness assumption.
+
+\begin{corollary}
+For each \(c\in\{11,19\}\), at least a constant multiple of
+\(X^{2/3}(\log X)^{-1651}\) distinct primes \(p\in[X/4,X)\)
+congruent to \(c\bmod24\) give a monogenic cubic field of
+discriminant \(-4p\) with Galois closure of group \(S_3\).
+\end{corollary}
+\begin{proof}
+Use the polynomial in \eqref{eq:ell-cubic}. Its discriminant is
+\(-4p\), which excludes every odd prime from the index of the
+order generated by a root. At \(2\) the polynomial is Eisenstein.
+The root is a uniformizer in a totally ramified cubic extension.
+In the power basis the nonzero terms of a linear combination over
+\(\Q_2\) have distinct valuations modulo three, with the valuation
+normalized to be one on the uniformizer. Thus integrality forces all
+three coefficients into \(\Z_2\). The index is therefore one.
+Irreducibility and the nonsquare discriminant give the Galois
+group. The splitting field is precisely \(\Q(E[2])\), since the roots
+give the three nonzero points of order two. Distinct primes give
+distinct field discriminants in \((-4X,-X]\).
 \end{proof}
 
 \clearpage
@@ -6317,7 +6970,7 @@ and rank and the simplex and Dickman bounds, all in units of
 $10^{-15}$. It also checks the excluded bands and the final margin.
 \begingroup\small\baselineskip=12.95pt
 \begin{verbatim}
-"""Exact bounds for the sieve in Primes of the form x^2 + y^6, by Tseng.
+"""Exact sieve bounds for primes of the form a x^2 + b y^6, by Tseng.
 
 The cell enumeration adapts Sections 5.2 and 5.3 and the supplement of
 Tseng, Missing-digit primes in bases six through eleven, revision
@@ -6333,16 +6986,13 @@ from math import comb, factorial
 
 SCALE = 10**15
 
-
 def up(n, d):
     return (n + d - 1) // d
-
 
 def interval(lo, hi):
     """Bit mask of all nonnegative integers between lo and hi."""
     lo = max(0, lo)
     return (1 << (hi + 1)) - (1 << lo) if hi >= lo else 0
-
 
 def numerator(mesh, r):
     left = up(51 * mesh, 100)
@@ -6414,7 +7064,6 @@ def numerator(mesh, r):
 
     return visit(0, first, [1])
 
-
 def check():
     blocks = [(1000, 3, 3, 835162124601841), (600, 4, 4, 80041656300824),
               (300, 5, 5, 15847361882718), (200, 6, 7, 516539025429),
@@ -6457,7 +7106,6 @@ def check():
     print("Dickman numerator", rho[524])
     print("All integer checks passed")
 
-
 if __name__ == "__main__":
     check()
 \end{verbatim}
@@ -6475,6 +7123,22 @@ V.~Blomer and F.~Brumley,
 \href{https://doi.org/10.4007/annals.2011.174.1.18}{On the Ramanujan
 conjecture over number fields},
 \emph{Ann. of Math.} (2) \textbf{174} (2011), 581--605.
+
+\bibitem[BM]{BM}
+A.~Brumer and O.~McGuinness,
+\href{https://doi.org/10.1090/S0273-0979-1990-15937-3}{The behavior
+of the Mordell--Weil group of elliptic curves},
+\emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{23} (1990), 375--382.
+
+\bibitem[CK]{CK}
+S.~Chan and P.~Koymans, Counting elliptic curves by discriminant,
+\href{https://arxiv.org/abs/2611.31390v1}{arXiv:2611.31390v1}, 2026.
+
+\bibitem[DD]{DD}
+T.~Dokchitser and V.~Dokchitser,
+\href{https://doi.org/10.4007/annals.2010.172.567}{On the
+Birch--Swinnerton-Dyer quotients modulo squares},
+\emph{Ann. of Math.} (2) \textbf{172} (2010), 567--596.
 
 \bibitem[FoI]{FoI}
 \'E. Fouvry and H. Iwaniec,
@@ -6513,6 +7177,11 @@ D.~R.~Heath-Brown,
 intervals and a generalized Vaughan identity},
 \emph{Canad. J. Math.} \textbf{34} (1982), 1365--1377.
 
+\bibitem[HJ]{HJ}
+S.~Howe and K.~Joshi, Asymptotics of conductors of elliptic curves
+over \(\Q\),
+\href{https://arxiv.org/abs/1201.4566v2}{arXiv:1201.4566v2}, 2015.
+
 \bibitem[IK]{IK}
 H.~Iwaniec and E.~Kowalski,
 \href{https://doi.org/10.1090/coll/053}{\emph{Analytic Number Theory}},
@@ -6531,6 +7200,18 @@ Appendix~2 to H.~H.~Kim, Functoriality for the exterior square of
 $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$,
 \emph{J. Amer. Math. Soc.} \textbf{16} (2003), 139--183.
 
+\bibitem[KL]{KoppLagarias}
+G.~S. Kopp and J.~C. Lagarias,
+\href{https://doi.org/10.2140/ent.2025.4.1}{Ray class groups and ray
+class fields for orders of number fields},
+\emph{Essent. Number Theory} \textbf{4} (2025), 1--65.
+
+\bibitem[LSX]{LSX}
+P.~C.-H.~Lam, D.~Schindler and S.~Y.~Xiao,
+\href{https://doi.org/10.1112/jlms.12336}{On prime values of binary
+quadratic forms with a thin variable},
+\emph{J. Lond. Math. Soc.} (2) \textbf{102} (2020), 749--772.
+
 \bibitem[May]{Maynard}
 J.~Maynard,
 \href{https://doi.org/10.1007/s00222-019-00865-6}{Primes with restricted digits},
@@ -6540,6 +7221,10 @@ J.~Maynard,
 J.~Merikoski,
 \href{https://doi.org/10.1112/S0010437X24007632}{On Gaussian primes in sparse sets},
 \emph{Compos. Math.} \textbf{161} (2025), 181--243.
+
+\bibitem[MeC]{MerC}
+J.~Merikoski, On primes represented by \(aX^2+bY^3\),
+\href{https://arxiv.org/abs/2503.05396v1}{arXiv:2503.05396v1}, 2025.
 
 \bibitem[MV]{MV}
 P.~Michel and A.~Venkatesh,
@@ -6559,11 +7244,53 @@ C.~M{\oe}glin and J.-L.~Waldspurger,
 de $\mathrm{GL}(n)$},
 \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{22} (1989), 605--674.
 
+\bibitem[O1]{OpenAIDilation}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf}{Weighted
+dilation graphs, smooth shifted primes and totient fibers},
+OpenAI Math Release preprint, 24 September 2026.
+
+\bibitem[O2]{OpenAIPD}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf}{The
+Poisson--Dirichlet law for prime predecessors},
+OpenAI Math Release preprint, 24 September 2026.
+
+\bibitem[ST]{ST}
+J.-P.~Serre and J.~Tate,
+\href{https://doi.org/10.2307/1970722}{Good reduction of abelian varieties},
+\emph{Ann. of Math.} (2) \textbf{88} (1968), 492--517.
+
+\bibitem[Tat]{Tate}
+J.~Tate,
+\href{https://doi.org/10.1007/BFb0097582}{Algorithm for determining
+the type of a singular fiber in an elliptic pencil},
+in \emph{Modular Functions of One Variable IV}, Lecture Notes in
+Math. \textbf{476}, Springer, Berlin, 1975, 33--52.
+
+\bibitem[TW]{TW}
+R.~Taylor and A.~Wiles,
+\href{https://doi.org/10.2307/2118560}{Ring-theoretic properties of
+certain Hecke algebras},
+\emph{Ann. of Math.} (2) \textbf{141} (1995), 553--572.
+
 \bibitem[Tse]{Tseng}
 Tseng,
 \href{https://github.com/Tseng-math/missing-digit-primes/blob/541db7d46a2321c202b78ae48081434b26d1db8b/missing_digit_primes.pdf}{\emph{Missing-digit primes in bases six through eleven}},
 preprint and \href{https://github.com/Tseng-math/missing-digit-primes/blob/541db7d46a2321c202b78ae48081434b26d1db8b/supplement/common_sieve/simplex.cpp}{computational supplement},
 revision \texttt{541db7d46a23}, 19 November 2026.
 \url{https://github.com/Tseng-math/missing-digit-primes}.
+
+\bibitem[Wil]{Wiles}
+A.~Wiles,
+\href{https://doi.org/10.2307/2118559}{Modular elliptic curves and
+Fermat's last theorem},
+\emph{Ann. of Math.} (2) \textbf{141} (1995), 443--551.
+
+\bibitem[Xia]{Xiao}
+S.~Y.~Xiao,
+\href{https://doi.org/10.2140/ant.2024.18.1619}{Prime values of
+\(f(a,b^2)\) and \(f(a,p^2)\), \(f\) quadratic},
+\emph{Algebra Number Theory} \textbf{18} (2024), 1619--1679.
 \end{thebibliography}
 \end{document}

@@ -1,4 +1,4 @@
-"""Exact bounds for the sieve in Primes of the form x^2 + y^6, by Tseng.
+"""Exact sieve bounds for primes of the form a x^2 + b y^6, by Tseng.
 
 The cell enumeration adapts Sections 5.2 and 5.3 and the supplement of
 Tseng, Missing-digit primes in bases six through eleven, revision
@@ -14,16 +14,13 @@ from math import comb, factorial
 
 SCALE = 10**15
 
-
 def up(n, d):
     return (n + d - 1) // d
-
 
 def interval(lo, hi):
     """Bit mask of all nonnegative integers between lo and hi."""
     lo = max(0, lo)
     return (1 << (hi + 1)) - (1 << lo) if hi >= lo else 0
-
 
 def numerator(mesh, r):
     left = up(51 * mesh, 100)
@@ -95,7 +92,6 @@ def numerator(mesh, r):
 
     return visit(0, first, [1])
 
-
 def check():
     blocks = [(1000, 3, 3, 835162124601841), (600, 4, 4, 80041656300824),
               (300, 5, 5, 15847361882718), (200, 6, 7, 516539025429),
@@ -137,7 +133,6 @@ def check():
     print("Simplex numerator", total)
     print("Dickman numerator", rho[524])
     print("All integer checks passed")
-
 
 if __name__ == "__main__":
     check()
