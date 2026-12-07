@@ -1,138 +1,71 @@
-"""Exact sieve bounds for primes of the form a x^2 + b y^6, by Tseng.
+"""Exact finite bounds for prime values of a x^2 + b y^(2k), by Tseng."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 
-The cell enumeration adapts Sections 5.2 and 5.3 and the supplement of
-Tseng, Missing-digit primes in bases six through eleven, revision
-541db7d46a2321c202b78ae48081434b26d1db8b of the public repository
-https://github.com/Tseng-math/missing-digit-primes (reference [Tse]).
+HERE = Path(__file__).resolve().parent
+DEN = 10**17
+UPPER = [
+    933659307253918, 250812308224996, 13503438241939, 374839680590,
+    3519163265, 20049892, 253683, 42322, 15038, 3050, 1170, 197, 90,
+]
 
-Here a match requires at least two primes on the long side.
-"""
 
-from collections import Counter
-from fractions import Fraction
-from math import comb, factorial
+def run(*args, data=None):
+    proc = subprocess.run(args, input=data, capture_output=True, text=True)
+    if proc.returncode:
+        print(proc.stdout, proc.stderr, file=sys.stderr)
+        proc.check_returncode()
+    return proc.stdout, proc.stderr
 
-SCALE = 10**15
 
-def up(n, d):
-    return (n + d - 1) // d
+def verify():
+    if not __debug__:
+        raise RuntimeError("Run Python with assertions enabled.")
+    shutil.copy(HERE / "weights.txt", "weights.txt")
+    vertices, _ = run(sys.executable, "-IBS", HERE / "vertices.py")
+    print(vertices, flush=True)
+    assert "112992 minimum 2160004 / 360000" in vertices
+    table, _ = run(sys.executable, "-IBS", HERE / "stopping.py")
+    Path("stopping.inc").write_text(table)
+    for name in ("short", "slices", "triples"):
+        run(os.environ.get("CXX", "clang++"), "-O3", "-std=c++17",
+            "-ftrapv", "-fsanitize=undefined", "-fno-sanitize-recover=all",
+            "-I.", HERE / (name + ".cpp"), "-o", name)
 
-def interval(lo, hi):
-    """Bit mask of all nonnegative integers between lo and hi."""
-    lo = max(0, lo)
-    return (1 << (hi + 1)) - (1 << lo) if hi >= lo else 0
+    out, _ = run("./short")
+    print(out, flush=True)
+    assert "total 78259307925652270 / 100000000000000000" in out
+    background = 78259307925652270
+    for m, value in enumerate(UPPER, 5):
+        out, _ = run("./slices", str(m))
+        print(out.strip(), flush=True)
+        assert out.split()[-3:] == [str(value), "/", str(10**16)]
+        background += 10 * value
 
-def numerator(mesh, r):
-    left = up(51 * mesh, 100)
-    right = 58 * mesh // 100
-    first = 7 * mesh // 100
-    stop_at = up(58 * mesh, 100)
-    n = r - 1
-    # The volume of the slice of the unit cube, multiplied by n!
-    volumes = [sum((-1)**j * comb(r, j) * (h - j)**n for j in range(h + 1))
-               for h in range(r)]
-    # Masks for early pruning and for pruning with a known fractional sum.
-    early = [interval(left, right - k) if 2 <= k < r else 0
-             for k in range(r + 1)]
-    test = [[interval(left - max(0, h - r + k), right - min(h, k))
-             for k in range(r)] for h in range(r)]
-    if min(volumes) < 0 or sum(volumes) != factorial(n):
-        raise ArithmeticError("Invalid slice volumes")
-    floors = []
+    weights = Path("weights.txt").read_text()
+    out, report = run("./triples", data=weights)
+    nodes = [list(map(int, line.split()[1:])) for line in weights.splitlines()
+             if line.startswith("t ")]
+    prices = [list(map(int, line.split())) for line in out.splitlines()]
+    assert len(nodes) == len(prices) == 1594
+    assert all(a[:3] == b[:3] for a, b in zip(nodes, prices))
+    numerator = sum(a[3] * b[3] for a, b in zip(nodes, prices))
+    triples = (numerator + 9999) // 10000
+    print(report, numerator, flush=True)
+    assert f": {triples}, cells 12041278" in report
+    total = background + 100 * triples
+    print("Total upper bound", total, "/", DEN)
+    assert total <= 996 * DEN // 1000
 
-    def leaves(count, total, least, h):
-        # All further marked positions must have index below least.
-        low = total + floors[least] + max(0, h - r + count)
-        high = total + floors[least] + min(h, count) + 1
-        stop = int(least == 0 and high >= stop_at)
-        expanded = 0
-        if low < stop_at and count + 2 < r:
-            for i in range(1, least):
-                for j in range(i):
-                    marked = total + floors[i] + floors[j]
-                    expanded += leaves(count + 2, marked, j, h)
-        return max(stop, expanded)
-
-    def cell(h, masks):
-        if any(masks[k] & test[h][k] for k in range(2, r)):
-            return 0
-        count = sum(leaves(2, floors[i] + floors[j], j, h)
-                    for i in range(1, r) if 2 * floors[i] < mesh
-                    for j in range(i))
-        if not count:
-            return 0
-        cost = up(SCALE * mesh * volumes[h], factorial(n))
-        for j in floors:
-            cost = up(cost, j)
-        for size in Counter(floors).values():
-            cost = up(cost, factorial(size))
-        return count * cost
-
-    def visit(total, minimum, masks):
-        # Bit s of masks[k] records a k-element subset of floor sum s.
-        remaining = r - len(floors)
-        if remaining == 0:
-            return cell(mesh - total, masks)
-        maximum = (mesh - 1 - total) // remaining
-        if remaining == 1:
-            minimum = max(minimum, mesh - r + 1 - total)
-        subtotal = 0
-        for j in range(minimum, maximum + 1):
-            new = masks + [0]
-            for k in range(1, len(new)):
-                added = masks[k - 1] << j
-                if added & early[k]:
-                    break
-                new[k] |= added
-            else:
-                floors.append(j)
-                subtotal += visit(total + j, j, new)
-                floors.pop()
-        return subtotal
-
-    return visit(0, first, [1])
-
-def check():
-    blocks = [(1000, 3, 3, 835162124601841), (600, 4, 4, 80041656300824),
-              (300, 5, 5, 15847361882718), (200, 6, 7, 516539025429),
-              (100, 8, 14, 6060429145)]
-    total = 0
-    next_rank = 3
-    for mesh, low, high, expected in blocks:
-        if low != next_rank:
-            raise ArithmeticError("Missing ranks")
-        subtotal = 0
-        for rank in range(low, high + 1):
-            value = numerator(mesh, rank)
-            print(mesh, rank, value, flush=True)
-            subtotal += value
-        if subtotal != expected:
-            raise ArithmeticError("Unexpected simplex bound")
-        total += subtotal
-        next_rank = high + 1
-    if next_rank <= 100 // 7 or total != 931573742239957:
-        raise ArithmeticError("Unexpected simplex total")
-
-    rho = [SCALE] * 101
-    for i in range(101, 525):
-        rho.append(up(sum(rho[i - 100:i]), i))
-    if rho[524] != 192254036282:
-        raise ArithmeticError("Unexpected Dickman bound")
-
-    linear = Fraction(2 * 5101 * 40 * rho[524], 1560 * SCALE)
-    coefficient = 40 * 3 * sum(2**j * 4**(j-1) for j in range(2, 24))
-    if coefficient * 4 * 40 > 10**32:
-        raise ArithmeticError("Invalid coefficient for narrow bands")
-    bands = Fraction(2**41 * 2 * 10**32 * 2, 10**60)
-    if linear >= Fraction(50292, 10**6) or bands >= Fraction(1, 10**12):
-        raise ArithmeticError("Unexpected sieve or band cost")
-    if Fraction(total, SCALE) >= Fraction(932, 1000):
-        raise ArithmeticError("No room for continuity")
-    if 1 - Fraction(932, 1000) - linear - bands <= Fraction(17, 1000):
-        raise ArithmeticError("Insufficient final margin")
-    print("Simplex numerator", total)
-    print("Dickman numerator", rho[524])
-    print("All integer checks passed")
 
 if __name__ == "__main__":
-    check()
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        try:
+            verify()
+        finally:
+            os.chdir(HERE)
